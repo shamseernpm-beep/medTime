@@ -217,7 +217,6 @@ class _SignupState extends State<Signup> {
                   ),
                 ),
               ),
-
               SizedBox(height: 20),
               Padding(
                 padding: const EdgeInsets.only(top: 10, bottom: 20),
