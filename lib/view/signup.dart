@@ -46,6 +46,7 @@ class _SignupState extends State<Signup> {
               ),
               Text("join medTime today", style: TextStyle(fontSize: 17)),
               SizedBox(height: 30),
+
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
