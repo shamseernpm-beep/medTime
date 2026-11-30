@@ -56,7 +56,7 @@ class _SignupState extends State<Signup> {
                   key: formKey,
                   child: Column(
                     children: [
-                      // Full Name
+                
                       TextFormField(
                         controller: nameController,
                         decoration: InputDecoration(
@@ -111,7 +111,7 @@ class _SignupState extends State<Signup> {
 
                       SizedBox(height: 15),
 
-                      // Password
+                      
                       TextFormField(
                         controller: passwordController,
                         obscureText: !isPasswordVisible,
@@ -154,7 +154,7 @@ class _SignupState extends State<Signup> {
 
                       SizedBox(height: 15),
 
-                      // Confirm Password
+                    
                       TextFormField(
                         controller: confirmPasswordController,
                         obscureText: !isConfirmPasswordVisible,
