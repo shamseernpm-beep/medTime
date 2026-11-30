@@ -81,7 +81,6 @@ class _SignupState extends State<Signup> {
                       ),
 
                       SizedBox(height: 15),
-
                       TextFormField(
                         controller: emailController,
                         keyboardType: TextInputType.emailAddress,
