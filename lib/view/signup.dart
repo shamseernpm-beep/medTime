@@ -107,7 +107,6 @@ class _SignupState extends State<Signup> {
                         },
                       ),
                       SizedBox(height: 15),
-
                       TextFormField(
                         controller: passwordController,
                         obscureText: !isPasswordVisible,
