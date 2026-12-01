@@ -150,7 +150,6 @@ class _SignupState extends State<Signup> {
                           return null;
                         },
                       ),
-
                       SizedBox(height: 15),
                       TextFormField(
                         controller: confirmPasswordController,
