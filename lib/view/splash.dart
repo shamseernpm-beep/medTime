@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:med_time/color/color.dart';
 import 'package:med_time/view/login.dart';
 
 class Splash extends StatefulWidget {
