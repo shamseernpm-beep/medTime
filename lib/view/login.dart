@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
-import 'package:med_time/view/signup.dart';
+import 'package:med_time/navigator/navigator.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -11,7 +11,6 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   final TextEditingController emailControlle = TextEditingController();
-
   final TextEditingController passwordController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
@@ -66,7 +65,7 @@ class _LoginState extends State<Login> {
 
                   SizedBox(height: 20),
 
-                  // Email Form
+                  // Email
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,
@@ -219,10 +218,7 @@ class _LoginState extends State<Login> {
 
                         TextButton(
                           onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => Signup()),
-                            );
+                            MovePage.gotoSignup(context);
                           },
                           child: Text(
                             "Sign Up",

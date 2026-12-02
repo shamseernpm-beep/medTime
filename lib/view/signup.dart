@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
+import 'package:med_time/navigator/navigator.dart';
 
 class Signup extends StatefulWidget {
   const Signup({super.key});
@@ -208,7 +209,9 @@ class _SignupState extends State<Signup> {
                   height: 55,
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      MovePage.gotoLogin(context);
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Color(0xFF55DDBF),
                       shape: RoundedRectangleBorder(
@@ -235,10 +238,7 @@ class _SignupState extends State<Signup> {
 
                     TextButton(
                       onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => Signup()),
-                        );
+                        MovePage.gotoLogin(context);
                       },
                       child: Text(
                         "Login",
