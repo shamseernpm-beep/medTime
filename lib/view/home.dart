@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:intl/intl.dart';
+import 'package:med_time/widgets/date_card.dart';
+import 'package:med_time/Widgets/medicine_card.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -28,9 +30,11 @@ class _HomeState extends State<Home> {
             fit: BoxFit.cover,
           ),
         ),
+
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.only(left: 20, top: 40),
+            padding: const EdgeInsets.only(left: 20, top: 40, right: 20),
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -50,16 +54,19 @@ class _HomeState extends State<Home> {
                               height: 1,
                             ),
                           ),
+
+                          SizedBox(height: 5),
+
                           Text(
                             "Take care of your health",
                             style: TextStyle(
                               color: AppColors.black,
                               fontSize: 15,
-                              height: 1,
                             ),
                           ),
                         ],
                       ),
+
                       CircleAvatar(
                         radius: 35,
                         child: Icon(Icons.person, size: 35),
@@ -67,36 +74,32 @@ class _HomeState extends State<Home> {
                     ],
                   ),
                 ),
+
                 SizedBox(height: 25),
 
-                Center(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                    decoration: BoxDecoration(
-                      color: AppColors.grey,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.calendar_month, color: AppColors.main),
-                        SizedBox(width: 12),
-                        Text(
-                          getTodayDate(),
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: AppColors.main,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(height: 35),
+                // Date Card
+                DateCard(date: getTodayDate()),
+
+                SizedBox(height: 25),
+
                 Text(
                   "Upcoming Medicines",
-                  style: TextStyle(fontSize: 20, color: AppColors.black),
+                  style: TextStyle(
+                    fontSize: 20,
+                    color: AppColors.black,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+
+                SizedBox(height: 15),
+
+                MedicineCard(
+                  medicineName: "Paracetamol",
+                  dosage: "1 Tablet",
+                  time: "02:30 PM",
+
+                  onTaken: () {},
+                  onSkipped: () {},
                 ),
               ],
             ),
