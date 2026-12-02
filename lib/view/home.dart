@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:intl/intl.dart';
+import 'package:med_time/navigator/navigator.dart';
 import 'package:med_time/widgets/date_card.dart';
 import 'package:med_time/Widgets/medicine_card.dart';
+import 'package:med_time/Widgets/button.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -100,6 +102,14 @@ class _HomeState extends State<Home> {
 
                   onTaken: () {},
                   onSkipped: () {},
+                  onPressed: () {},
+                ),
+                SizedBox(height: 20),
+                CustomButton(
+                  buttonText: "+ Add Medeicine",
+                  onPressed: () {
+                    MovePage.gotoAddpage(context);
+                  },
                 ),
               ],
             ),

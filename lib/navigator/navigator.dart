@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:med_time/view/addmedicine.dart';
 import 'package:med_time/view/home.dart';
 import 'package:med_time/view/login.dart';
 import 'package:med_time/view/signup.dart';
@@ -20,5 +21,9 @@ class MovePage {
       context,
       MaterialPageRoute(builder: (context) => Home()),
     );
+  }
+
+  static void gotoAddpage(BuildContext contex) {
+    Navigator.push(contex, MaterialPageRoute(builder: (context) => Add()));
   }
 }
