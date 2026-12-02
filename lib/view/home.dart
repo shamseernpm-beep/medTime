@@ -76,15 +76,27 @@ class _HomeState extends State<Home> {
                       color: AppColors.grey,
                       borderRadius: BorderRadius.circular(15),
                     ),
-                    child: Text(
-                      getTodayDate(),
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: AppColors.main,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.calendar_month, color: AppColors.main),
+                        SizedBox(width: 12),
+                        Text(
+                          getTodayDate(),
+                          style: TextStyle(
+                            fontSize: 18,
+                            color: AppColors.main,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
+                ),
+                SizedBox(height: 35),
+                Text(
+                  "Upcoming Medicines",
+                  style: TextStyle(fontSize: 20, color: AppColors.black),
                 ),
               ],
             ),
