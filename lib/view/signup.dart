@@ -230,13 +230,18 @@ class _SignupState extends State<Signup> {
                       onPressed: () {
                         MovePage.gotoLogin(context);
                       },
-                      child: Text(
-                        "Login",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Color(0xFF258F78),
-                          fontWeight: FontWeight.bold,
-                        ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.calendar_month),
+                          Text(
+                            "Login",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Color(0xFF258F78),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
