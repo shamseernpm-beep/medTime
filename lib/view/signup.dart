@@ -46,7 +46,7 @@ class _SignupState extends State<Signup> {
                 "Create Account",
                 style: TextStyle(
                   fontSize: 30,
-                  color: Black.black,
+                  color: AppColors.black,
                   fontWeight: FontWeight(700),
                 ),
               ),
@@ -233,7 +233,7 @@ class _SignupState extends State<Signup> {
                   children: [
                     Text(
                       "Already have an account?",
-                      style: TextStyle(fontSize: 15, color: Black.black),
+                      style: TextStyle(fontSize: 15, color: AppColors.black),
                     ),
 
                     TextButton(

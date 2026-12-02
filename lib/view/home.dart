@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
+import 'package:intl/intl.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -9,6 +10,12 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  String getTodayDate() {
+    DateTime now = DateTime.now();
+
+    return DateFormat('EEEE, MMMM d, y').format(now);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,14 +46,14 @@ class _HomeState extends State<Home> {
                             "Hello,Riswan!",
                             style: TextStyle(
                               fontSize: 30,
-                              color: Black.black,
+                              color: AppColors.black,
                               height: 1,
                             ),
                           ),
                           Text(
                             "Take care of your health",
                             style: TextStyle(
-                              color: Black.black,
+                              color: AppColors.black,
                               fontSize: 15,
                               height: 1,
                             ),
@@ -58,6 +65,25 @@ class _HomeState extends State<Home> {
                         child: Icon(Icons.person, size: 35),
                       ),
                     ],
+                  ),
+                ),
+                SizedBox(height: 25),
+
+                Center(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: AppColors.grey,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Text(
+                      getTodayDate(),
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: AppColors.main,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ],

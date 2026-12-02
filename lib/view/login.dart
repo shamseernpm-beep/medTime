@@ -53,14 +53,14 @@ class _LoginState extends State<Login> {
                     "Welcome Back!",
                     style: TextStyle(
                       fontSize: 35,
-                      color: Black.black,
+                      color: AppColors.black,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
 
                   Text(
                     "Sign in to continue",
-                    style: TextStyle(color: Black.black, fontSize: 20),
+                    style: TextStyle(color: AppColors.black, fontSize: 20),
                   ),
 
                   SizedBox(height: 20),
@@ -215,7 +215,10 @@ class _LoginState extends State<Login> {
                       children: [
                         Text(
                           "Don't have an account?",
-                          style: TextStyle(fontSize: 15, color: Black.black),
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: AppColors.black,
+                          ),
                         ),
 
                         TextButton(
