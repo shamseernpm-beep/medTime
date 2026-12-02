@@ -1,8 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:med_time/view/home.dart';
+import 'package:med_time/view/login.dart';
 import 'package:med_time/view/signup.dart';
 
 class MovePage {
   static void gotoSignup(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) => Signup()));
+  }
+
+  static void gotoLogin(BuildContext context) {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => Login()),
+    );
+  }
+
+  static void gotoHome(BuildContext context) {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => Home()),
+    );
   }
 }

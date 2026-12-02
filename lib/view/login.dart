@@ -146,7 +146,9 @@ class _LoginState extends State<Login> {
                       height: 55,
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          MovePage.gotoHome(context);
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Color(0xFF55DDBF),
                           shape: RoundedRectangleBorder(
