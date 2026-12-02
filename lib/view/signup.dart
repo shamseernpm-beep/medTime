@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/navigator/navigator.dart';
+import 'package:med_time/Widgets/button.dart';
 
 class Signup extends StatefulWidget {
   const Signup({super.key});
@@ -205,24 +206,13 @@ class _SignupState extends State<Signup> {
                   horizontal: 20,
                   vertical: 8,
                 ),
-                child: SizedBox(
-                  height: 55,
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
+                child: CustomButton(
+                  buttonText: "Create Account",
+                  onPressed: () {
+                    if (formKey.currentState!.validate()) {
                       MovePage.gotoLogin(context);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFF55DDBF),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    child: Text(
-                      "Create Account",
-                      style: TextStyle(fontSize: 25, color: Colors.white),
-                    ),
-                  ),
+                    }
+                  },
                 ),
               ),
               SizedBox(height: 20),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/navigator/navigator.dart';
+import 'package:med_time/Widgets/button.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -142,24 +143,13 @@ class _LoginState extends State<Login> {
                       horizontal: 20,
                       vertical: 8,
                     ),
-                    child: SizedBox(
-                      height: 55,
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
+                    child: CustomButton(
+                      buttonText: "Login",
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
                           MovePage.gotoHome(context);
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFF55DDBF),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        child: Text(
-                          "Login",
-                          style: TextStyle(fontSize: 25, color: Colors.white),
-                        ),
-                      ),
+                        }
+                      },
                     ),
                   ),
 
