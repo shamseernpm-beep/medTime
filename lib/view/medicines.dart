@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:med_time/navigator/navigator.dart';
 
 class Medicines extends StatefulWidget {
   const Medicines({super.key});
@@ -34,6 +35,32 @@ class _MedicineListState extends State<Medicines> {
       "time": "6:00 PM",
     },
   ];
+
+  Future<void> click() async {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("Delete Medicine?"),
+          content: Text("Are you sure you want to delete this medicine?"),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text("Delete", style: TextStyle(color: Colors.red)),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -205,10 +232,9 @@ class _MedicineListState extends State<Medicines> {
                               ),
                             ),
 
-                            // Edit Button
                             IconButton(
                               onPressed: () {
-                                // Edit medicine
+                                MovePage.gotoAddpage(context);
                               },
                               icon: const Icon(
                                 Icons.edit_outlined,
@@ -216,10 +242,9 @@ class _MedicineListState extends State<Medicines> {
                               ),
                             ),
 
-                            // Delete Button
                             IconButton(
                               onPressed: () {
-                                // Delete medicine
+                                click();
                               },
                               icon: const Icon(
                                 Icons.delete_outline,
