@@ -25,6 +25,7 @@ class _AddState extends State<Add> {
   DateTime? startDate;
   DateTime? endDate;
   TimeOfDay? selectedTime;
+
   @override
   void dispose() {
     medicineNameController.dispose();
@@ -76,15 +77,18 @@ class _AddState extends State<Add> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
+
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/images/background.png'),
             fit: BoxFit.cover,
           ),
         ),
+
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.all(10),
+            padding: EdgeInsets.all(10),
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -96,6 +100,7 @@ class _AddState extends State<Add> {
                       },
                       icon: Icon(Icons.arrow_back_ios),
                     ),
+
                     Expanded(
                       child: Center(
                         child: Text(
@@ -112,10 +117,12 @@ class _AddState extends State<Add> {
                 ),
 
                 SizedBox(height: 20),
+
                 Center(
                   child: CircleAvatar(
                     radius: 55,
                     backgroundColor: AppColors.main,
+
                     child: ClipOval(
                       child: Image.asset(
                         'assets/images/medicinelogo.png',
@@ -126,7 +133,9 @@ class _AddState extends State<Add> {
                     ),
                   ),
                 ),
+
                 SizedBox(height: 30),
+
                 Form(
                   key: formKey,
                   child: Column(
@@ -135,6 +144,7 @@ class _AddState extends State<Add> {
                         hintText: "Medicine Name",
                         controller: medicineNameController,
                         prefixIcon: Icons.medication_liquid_outlined,
+
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return "please enter medicine name";
@@ -142,10 +152,12 @@ class _AddState extends State<Add> {
                           return null;
                         },
                       ),
+
                       SizedBox(height: 20),
                     ],
                   ),
                 ),
+
                 SizedBox(height: 30),
 
                 Align(
@@ -195,7 +207,9 @@ class _AddState extends State<Add> {
                     ),
                   ],
                 ),
+
                 SizedBox(height: 30),
+
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -203,6 +217,7 @@ class _AddState extends State<Add> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
+
                 CustomDateField(
                   hintText: "Select Start Date",
                   selectedDate: startDate,
@@ -210,6 +225,7 @@ class _AddState extends State<Add> {
                     selectDate(true);
                   },
                 ),
+
                 SizedBox(height: 15),
 
                 CustomDateField(
@@ -219,7 +235,9 @@ class _AddState extends State<Add> {
                     selectDate(false);
                   },
                 ),
+
                 SizedBox(height: 30),
+
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -227,17 +245,22 @@ class _AddState extends State<Add> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
+
                 CustomTimeField(
                   selectedTime: selectedTime,
                   onTap: () {
                     selectTime();
                   },
                 ),
+
                 SizedBox(height: 30),
+
                 CustomButton(
-                  buttonText: "Save MEdicine",
+                  buttonText: "Save Medicine",
                   onPressed: () {
-                    MovePage.gotoHome(context);
+                    if (formKey.currentState!.validate()) {
+                      MovePage.gotoHome(context);
+                    }
                   },
                 ),
               ],

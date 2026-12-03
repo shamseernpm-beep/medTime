@@ -10,27 +10,30 @@ class DateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+
         decoration: BoxDecoration(
           color: AppColors.grey,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.main),
+          borderRadius: BorderRadius.circular(8),
         ),
+
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               Icons.calendar_month_outlined,
               color: AppColors.main,
-              size: 22,
+              size: 20,
             ),
-            SizedBox(width: 12),
+
+            SizedBox(width: 10),
+
             Text(
               date,
               style: TextStyle(
-                fontSize: 16,
-                color: AppColors.main,
-                fontWeight: FontWeight.w600,
+                fontSize: 15,
+                color: AppColors.black,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],

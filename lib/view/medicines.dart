@@ -65,31 +65,30 @@ class _MedicineListState extends State<Medicines> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5FAF9),
+      backgroundColor: Color(0xFFF5FAF9),
 
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           "Medicine List",
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xFFF5FAF9),
+        backgroundColor: Color(0xFFF5FAF9),
         elevation: 0,
       ),
 
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.all(20),
 
               decoration: BoxDecoration(
-                color: const Color(0xFF03BFA8),
+                color: Color(0xFF03BFA8),
                 borderRadius: BorderRadius.circular(15),
               ),
 
@@ -99,7 +98,7 @@ class _MedicineListState extends State<Medicines> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           "My Medicines",
                           style: TextStyle(
                             color: Colors.white,
@@ -108,18 +107,18 @@ class _MedicineListState extends State<Medicines> {
                           ),
                         ),
 
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
 
-                        const Text(
+                        Text(
                           "Manage your daily medicines",
                           style: TextStyle(color: Colors.white70, fontSize: 13),
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15),
 
                         Text(
                           "${medicines.length} Medicines Added",
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
                           ),
@@ -128,22 +127,20 @@ class _MedicineListState extends State<Medicines> {
                     ),
                   ),
 
-                  const Icon(Icons.medication, color: Colors.white, size: 65),
+                  Icon(Icons.medication, color: Colors.white, size: 65),
                 ],
               ),
             ),
 
-            const SizedBox(height: 25),
+            SizedBox(height: 25),
 
-            // Section title
-            const Text(
+            Text(
               "All Medicines",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
 
-            const SizedBox(height: 15),
+            SizedBox(height: 15),
 
-            // Medicine List
             Expanded(
               child: ListView.builder(
                 itemCount: medicines.length,
@@ -152,9 +149,8 @@ class _MedicineListState extends State<Medicines> {
                   final medicine = medicines[index];
 
                   return Container(
-                    margin: const EdgeInsets.only(bottom: 15),
-
-                    padding: const EdgeInsets.all(15),
+                    margin: EdgeInsets.only(bottom: 15),
+                    padding: EdgeInsets.all(15),
 
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -165,7 +161,7 @@ class _MedicineListState extends State<Medicines> {
                           color: Colors.grey,
                           blurRadius: 10,
                           spreadRadius: 2,
-                          offset: const Offset(0, 3),
+                          offset: Offset(0, 3),
                         ),
                       ],
                     ),
@@ -174,15 +170,13 @@ class _MedicineListState extends State<Medicines> {
                       children: [
                         Row(
                           children: [
-                            // Medicine Image
                             Container(
                               height: 65,
                               width: 65,
-
-                              padding: const EdgeInsets.all(10),
+                              padding: EdgeInsets.all(10),
 
                               decoration: BoxDecoration(
-                                color: const Color(0xFFE6F7F4),
+                                color: Color(0xFFE6F7F4),
                                 borderRadius: BorderRadius.circular(12),
                               ),
 
@@ -191,37 +185,36 @@ class _MedicineListState extends State<Medicines> {
                               ),
                             ),
 
-                            const SizedBox(width: 15),
+                            SizedBox(width: 15),
 
-                            // Medicine Details
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     medicine["name"]!,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
 
-                                  const SizedBox(height: 8),
+                                  SizedBox(height: 8),
 
                                   Container(
-                                    padding: const EdgeInsets.symmetric(
+                                    padding: EdgeInsets.symmetric(
                                       horizontal: 10,
                                       vertical: 5,
                                     ),
 
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFE6F7F4),
+                                      color: Color(0xFFE6F7F4),
                                       borderRadius: BorderRadius.circular(6),
                                     ),
 
                                     child: Text(
                                       medicine["dosage"]!,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: Color(0xFF03BFA8),
                                         fontWeight: FontWeight.w600,
                                         fontSize: 12,
@@ -236,7 +229,7 @@ class _MedicineListState extends State<Medicines> {
                               onPressed: () {
                                 MovePage.gotoAddpage(context);
                               },
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.edit_outlined,
                                 color: Color(0xFF03BFA8),
                               ),
@@ -246,7 +239,7 @@ class _MedicineListState extends State<Medicines> {
                               onPressed: () {
                                 click();
                               },
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.delete_outline,
                                 color: Colors.redAccent,
                               ),
@@ -254,44 +247,41 @@ class _MedicineListState extends State<Medicines> {
                           ],
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15),
+                        Divider(height: 1),
+                        SizedBox(height: 12),
 
-                        const Divider(height: 1),
-
-                        const SizedBox(height: 12),
-
-                        // Date and Time
                         Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.calendar_month_outlined,
                               size: 17,
                               color: Colors.grey,
                             ),
 
-                            const SizedBox(width: 6),
+                            SizedBox(width: 6),
 
                             Text(
                               medicine["date"]!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.grey,
                               ),
                             ),
 
-                            const Spacer(),
+                            Spacer(),
 
-                            const Icon(
+                            Icon(
                               Icons.access_time,
                               size: 17,
                               color: Colors.grey,
                             ),
 
-                            const SizedBox(width: 6),
+                            SizedBox(width: 6),
 
                             Text(
                               medicine["time"]!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.grey,
                               ),

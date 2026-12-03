@@ -24,10 +24,10 @@ class _DetailsState extends State<Details> {
               },
               child: Text("Cancel"),
             ),
+
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
-                // Add delete functionality here
               },
               child: Text("Delete", style: TextStyle(color: Colors.red)),
             ),
@@ -46,18 +46,20 @@ class _DetailsState extends State<Details> {
         child: Container(
           width: double.infinity,
           height: double.infinity,
+
           decoration: BoxDecoration(
             image: DecorationImage(
               image: AssetImage('assets/images/background.png'),
               fit: BoxFit.cover,
             ),
           ),
+
           child: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Back Button
                 IconButton(
                   onPressed: () {
                     Navigator.pop(context);
@@ -67,11 +69,11 @@ class _DetailsState extends State<Details> {
 
                 SizedBox(height: 25),
 
-                // Medicine Image
                 Center(
                   child: CircleAvatar(
                     radius: screenWidth * 0.16,
                     backgroundColor: AppColors.main,
+
                     child: Image.asset(
                       'assets/images/medicinelogo.png',
                       width: screenWidth * 0.24,
@@ -83,7 +85,6 @@ class _DetailsState extends State<Details> {
 
                 SizedBox(height: 25),
 
-                // Medicine Name
                 Center(
                   child: Text(
                     "Paracetamol",
@@ -98,7 +99,6 @@ class _DetailsState extends State<Details> {
 
                 SizedBox(height: 5),
 
-                // Dosage
                 Center(
                   child: Text(
                     "1 Tab",
@@ -112,17 +112,18 @@ class _DetailsState extends State<Details> {
 
                 SizedBox(height: 35),
 
-                // Date and Time Card
                 Center(
                   child: Container(
                     width: double.infinity,
                     constraints: BoxConstraints(maxWidth: 320),
                     padding: EdgeInsets.symmetric(horizontal: 22, vertical: 22),
+
                     decoration: BoxDecoration(
                       color: AppColors.grey,
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(color: AppColors.main, width: 1),
                     ),
+
                     child: Column(
                       children: [
                         Row(
@@ -132,7 +133,9 @@ class _DetailsState extends State<Details> {
                               color: AppColors.main,
                               size: 24,
                             ),
+
                             SizedBox(width: 15),
+
                             Text(
                               "Nov 23, 2026",
                               style: TextStyle(
@@ -153,7 +156,9 @@ class _DetailsState extends State<Details> {
                               color: AppColors.main,
                               size: 24,
                             ),
+
                             SizedBox(width: 15),
+
                             Text(
                               "8:00 PM",
                               style: TextStyle(
@@ -171,25 +176,28 @@ class _DetailsState extends State<Details> {
 
                 SizedBox(height: 40),
 
-                // Edit and Delete Buttons
                 Row(
                   children: [
                     Expanded(
                       child: SizedBox(
                         height: 48,
+
                         child: ElevatedButton(
                           onPressed: () {
                             MovePage.gotoAddpage(context);
                           },
+
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.grey,
                             foregroundColor: AppColors.main,
                             elevation: 0,
+
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                               side: BorderSide(color: AppColors.main),
                             ),
                           ),
+
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -207,17 +215,21 @@ class _DetailsState extends State<Details> {
                     Expanded(
                       child: SizedBox(
                         height: 48,
+
                         child: ElevatedButton(
                           onPressed: click,
+
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.grey,
                             foregroundColor: Colors.red,
                             elevation: 0,
+
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                               side: BorderSide(color: Colors.red),
                             ),
                           ),
+
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
