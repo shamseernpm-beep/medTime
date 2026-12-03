@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/navigator/navigator.dart';
-import 'package:med_time/Widgets/button.dart';
+import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:med_time/Widgets/custom_textform.dart';
 
 class Login extends StatefulWidget {
@@ -122,7 +122,7 @@ class _LoginState extends State<Login> {
                       buttonText: "Login",
                       onPressed: () {
                         if (formKey.currentState!.validate()) {
-                          MovePage.gotoHome(context);
+                          MovePage.gotoNavigationBar(context);
                         }
                       },
                     ),

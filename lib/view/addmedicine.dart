@@ -88,7 +88,6 @@ class _AddState extends State<Add> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 50),
                 Row(
                   children: [
                     IconButton(
