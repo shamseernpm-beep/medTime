@@ -3,6 +3,7 @@ import 'package:med_time/Widgets/custom_textform.dart';
 import 'package:med_time/Widgets/dosage_button.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/Widgets/date_field.dart';
+import 'package:med_time/Widgets/time_field.dart';
 
 class Add extends StatefulWidget {
   const Add({super.key});
@@ -21,7 +22,7 @@ class _AddState extends State<Add> {
 
   DateTime? startDate;
   DateTime? endDate;
-
+  TimeOfDay? selectedTime;
   @override
   void dispose() {
     medicineNameController.dispose();
@@ -50,6 +51,19 @@ class _AddState extends State<Add> {
         } else {
           endDate = pickedDate;
         }
+      });
+    }
+  }
+
+  Future<void> selectTime() async {
+    TimeOfDay? pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+
+    if (pickedTime != null) {
+      setState(() {
+        selectedTime = pickedTime;
       });
     }
   }
@@ -202,6 +216,20 @@ class _AddState extends State<Add> {
                   selectedDate: endDate,
                   onTap: () {
                     selectDate(false);
+                  },
+                ),
+                SizedBox(height: 30),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "Time",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                CustomTimeField(
+                  selectedTime: selectedTime,
+                  onTap: () {
+                    selectTime();
                   },
                 ),
               ],
