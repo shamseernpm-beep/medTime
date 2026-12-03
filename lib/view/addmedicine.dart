@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:med_time/Widgets/custom_textform.dart';
 import 'package:med_time/Widgets/dosage_button.dart';
 import 'package:med_time/color/color.dart';
+import 'package:med_time/Widgets/date_field.dart';
 
 class Add extends StatefulWidget {
   const Add({super.key});
@@ -17,11 +18,40 @@ class _AddState extends State<Add> {
   final dosageController = TextEditingController();
 
   String selectedDosage = "1 Tab";
+
+  DateTime? startDate;
+  DateTime? endDate;
+
   @override
   void dispose() {
     medicineNameController.dispose();
     dosageController.dispose();
     super.dispose();
+  }
+
+  Future<void> selectDate(bool isStartDate) async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: isStartDate
+          ? (startDate ?? DateTime.now())
+          : (endDate ?? startDate ?? DateTime.now()),
+      firstDate: isStartDate ? DateTime(2020) : (startDate ?? DateTime(2020)),
+      lastDate: DateTime(2035),
+    );
+
+    if (pickedDate != null) {
+      setState(() {
+        if (isStartDate) {
+          startDate = pickedDate;
+
+          if (endDate != null && endDate!.isBefore(startDate!)) {
+            endDate = null;
+          }
+        } else {
+          endDate = pickedDate;
+        }
+      });
+    }
   }
 
   @override
@@ -157,6 +187,22 @@ class _AddState extends State<Add> {
                     "Date",
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
+                ),
+                CustomDateField(
+                  hintText: "Select Start Date",
+                  selectedDate: startDate,
+                  onTap: () {
+                    selectDate(true);
+                  },
+                ),
+                SizedBox(height: 15),
+
+                CustomDateField(
+                  hintText: "Select End Date",
+                  selectedDate: endDate,
+                  onTap: () {
+                    selectDate(false);
+                  },
                 ),
               ],
             ),
