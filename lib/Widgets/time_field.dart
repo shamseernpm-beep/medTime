@@ -22,7 +22,8 @@ class CustomTimeField extends StatelessWidget {
         title: Text(
           selectedTime == null ? "Select Time" : selectedTime!.format(context),
         ),
-        trailing: Icon(Icons.access_time),
+        leading: Icon(Icons.access_time),
+        trailing: Icon(Icons.arrow_forward_ios_outlined),
         onTap: onTap,
       ),
     );

@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:med_time/navigator/navigator.dart';
 import 'package:med_time/widgets/date_card.dart';
 import 'package:med_time/Widgets/medicine_card.dart';
-import 'package:med_time/Widgets/button.dart';
+import 'package:med_time/Widgets/elevatedbutton.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -102,7 +102,9 @@ class _HomeState extends State<Home> {
 
                   onTaken: () {},
                   onSkipped: () {},
-                  onPressed: () {},
+                  onPressed: () {
+                    MovePage.gotoDetailspage(context);
+                  },
                 ),
                 SizedBox(height: 20),
                 CustomButton(

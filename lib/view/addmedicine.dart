@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/Widgets/custom_textform.dart';
 import 'package:med_time/Widgets/dosage_button.dart';
+import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/Widgets/date_field.dart';
 import 'package:med_time/Widgets/time_field.dart';
+import 'package:med_time/navigator/navigator.dart';
 
 class Add extends StatefulWidget {
   const Add({super.key});
@@ -230,6 +232,13 @@ class _AddState extends State<Add> {
                   selectedTime: selectedTime,
                   onTap: () {
                     selectTime();
+                  },
+                ),
+                SizedBox(height: 30),
+                CustomButton(
+                  buttonText: "Save MEdicine",
+                  onPressed: () {
+                    MovePage.gotoHome(context);
                   },
                 ),
               ],
