@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/navigator/navigator.dart';
 import 'package:med_time/Widgets/button.dart';
+import 'package:med_time/Widgets/custom_textform.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -72,23 +73,11 @@ class _LoginState extends State<Login> {
                       horizontal: 20,
                       vertical: 8,
                     ),
-                    child: TextFormField(
+                    child: CustomTextForm(
                       controller: emailControlle,
+                      hintText: "Enter your email",
+                      prefixIcon: Icons.email_outlined,
                       keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
-                        hintText: "Enter your email",
-                        prefixIcon: Icon(Icons.email_outlined),
-                        filled: true,
-                        fillColor: Color.fromARGB(255, 214, 226, 215),
-                        contentPadding: EdgeInsets.symmetric(
-                          vertical: 22,
-                          horizontal: 15,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(15),
-                          borderSide: BorderSide.none,
-                        ),
-                      ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return "Please enter your email";
@@ -108,24 +97,12 @@ class _LoginState extends State<Login> {
                       horizontal: 20,
                       vertical: 8,
                     ),
-                    child: TextFormField(
+                    child: CustomTextForm(
                       controller: passwordController,
+                      hintText: "Enter your password",
+                      prefixIcon: Icons.lock_outline,
                       keyboardType: TextInputType.visiblePassword,
                       obscureText: true,
-                      decoration: InputDecoration(
-                        hintText: "Enter your password",
-                        prefixIcon: Icon(Icons.lock_outline),
-                        filled: true,
-                        fillColor: Color.fromARGB(255, 214, 226, 215),
-                        contentPadding: EdgeInsets.symmetric(
-                          vertical: 22,
-                          horizontal: 15,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(15),
-                          borderSide: BorderSide.none,
-                        ),
-                      ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return "Please enter your Password";
@@ -134,10 +111,8 @@ class _LoginState extends State<Login> {
                       },
                     ),
                   ),
-
                   SizedBox(height: 30),
 
-                  // Login Button
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,

@@ -23,7 +23,7 @@ class MovePage {
     );
   }
 
-  static void gotoAddpage(BuildContext contex) {
-    Navigator.push(contex, MaterialPageRoute(builder: (context) => Add()));
+  static void gotoAddpage(BuildContext context) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) => Add()));
   }
 }

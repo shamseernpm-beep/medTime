@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:med_time/Widgets/custom_textform.dart';
+import 'package:med_time/Widgets/dosage_button.dart';
+import 'package:med_time/color/color.dart';
 
 class Add extends StatefulWidget {
   const Add({super.key});
@@ -8,6 +11,19 @@ class Add extends StatefulWidget {
 }
 
 class _AddState extends State<Add> {
+  final formKey = GlobalKey<FormState>();
+
+  final medicineNameController = TextEditingController();
+  final dosageController = TextEditingController();
+
+  String selectedDosage = "1 Tab";
+  @override
+  void dispose() {
+    medicineNameController.dispose();
+    dosageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,25 +37,129 @@ class _AddState extends State<Add> {
           ),
         ),
         child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 50),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 50),
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      icon: Icon(Icons.arrow_back_ios),
+                    ),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          "Add Medicine",
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
 
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Center(
-                  child: Text(
-                    "Add Medicine",
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                SizedBox(height: 20),
+                Center(
+                  child: CircleAvatar(
+                    radius: 55,
+                    backgroundColor: AppColors.main,
+                    child: ClipOval(
+                      child: Image.asset(
+                        'assets/images/medicinelogo.png',
+                        width: 80,
+                        height: 80,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+                SizedBox(height: 30),
+                Form(
+                  key: formKey,
+                  child: Column(
+                    children: [
+                      CustomTextForm(
+                        hintText: "Medicine Name",
+                        controller: medicineNameController,
+                        prefixIcon: Icons.medication_liquid_outlined,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "please enter medicine name";
+                          }
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 30),
+
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "Select Dosage",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ),
+
+                SizedBox(height: 15),
+
+                Row(
+                  children: [
+                    DosageButton(
+                      dosage: "½ Tab",
+                      isSelected: selectedDosage == "½ Tab",
+                      onTap: () {
+                        setState(() {
+                          selectedDosage = "½ Tab";
+                        });
+                      },
+                    ),
+
+                    SizedBox(width: 10),
+
+                    DosageButton(
+                      dosage: "1 Tab",
+                      isSelected: selectedDosage == "1 Tab",
+                      onTap: () {
+                        setState(() {
+                          selectedDosage = "1 Tab";
+                        });
+                      },
+                    ),
+
+                    SizedBox(width: 10),
+
+                    DosageButton(
+                      dosage: "2 Tab",
+                      isSelected: selectedDosage == "2 Tab",
+                      onTap: () {
+                        setState(() {
+                          selectedDosage = "2 Tab";
+                        });
+                      },
+                    ),
+                  ],
+                ),
+                SizedBox(height: 30),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "Date",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
