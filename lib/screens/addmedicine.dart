@@ -252,9 +252,7 @@ class _AddState extends State<Add> {
                     selectTime();
                   },
                 ),
-
                 SizedBox(height: 30),
-
                 CustomButton(
                   buttonText: "Save Medicine",
                   onPressed: () {
