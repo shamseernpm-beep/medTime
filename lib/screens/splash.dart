@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:med_time/routes/navigator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
-import 'package:med_time/screens/login.dart';
 
 class Splash extends StatefulWidget {
   const Splash({super.key});
