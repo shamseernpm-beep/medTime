@@ -10,24 +10,23 @@ class Details extends StatefulWidget {
 }
 
 class _DetailsState extends State<Details> {
-  Future<void> click() async {
+  void deleteMedicine() {
     showDialog(
       context: context,
-      builder: (dialogContext) {
+      builder: (context) {
         return AlertDialog(
           title: Text("Delete Medicine?"),
           content: Text("Are you sure you want to delete this medicine?"),
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.pop(dialogContext);
+                Navigator.pop(context);
               },
               child: Text("Cancel"),
             ),
-
             TextButton(
               onPressed: () {
-                Navigator.pop(dialogContext);
+                Navigator.pop(context);
               },
               child: Text("Delete", style: TextStyle(color: Colors.red)),
             ),
@@ -39,24 +38,19 @@ class _DetailsState extends State<Details> {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-
     return Scaffold(
       body: SafeArea(
         child: Container(
           width: double.infinity,
           height: double.infinity,
-
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: AssetImage('assets/images/background.png'),
+              image: AssetImage("assets/images/background.png"),
               fit: BoxFit.cover,
             ),
           ),
-
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-
+            padding: EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -68,27 +62,23 @@ class _DetailsState extends State<Details> {
                 ),
 
                 SizedBox(height: 25),
-
                 Center(
                   child: CircleAvatar(
-                    radius: screenWidth * 0.16,
+                    radius: 55,
                     backgroundColor: AppColors.main,
 
                     child: Image.asset(
-                      'assets/images/medicinelogo.png',
-                      width: screenWidth * 0.24,
-                      height: screenWidth * 0.24,
-                      fit: BoxFit.contain,
+                      "assets/images/medicinelogo.png",
+                      width: 80,
+                      height: 80,
                     ),
                   ),
                 ),
 
                 SizedBox(height: 25),
-
                 Center(
                   child: Text(
                     "Paracetamol",
-                    textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
@@ -98,7 +88,6 @@ class _DetailsState extends State<Details> {
                 ),
 
                 SizedBox(height: 5),
-
                 Center(
                   child: Text(
                     "1 Tab",
@@ -111,71 +100,58 @@ class _DetailsState extends State<Details> {
                 ),
 
                 SizedBox(height: 35),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(22),
 
-                Center(
-                  child: Container(
-                    width: double.infinity,
-                    constraints: BoxConstraints(maxWidth: 320),
-                    padding: EdgeInsets.symmetric(horizontal: 22, vertical: 22),
+                  decoration: BoxDecoration(
+                    color: AppColors.grey,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: AppColors.main),
+                  ),
 
-                    decoration: BoxDecoration(
-                      color: AppColors.grey,
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: AppColors.main, width: 1),
-                    ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.calendar_month_outlined,
+                            color: AppColors.main,
+                          ),
 
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.calendar_month_outlined,
+                          SizedBox(width: 15),
+
+                          Text(
+                            "Nov 23, 2026",
+                            style: TextStyle(
                               color: AppColors.main,
-                              size: 24,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
                             ),
+                          ),
+                        ],
+                      ),
 
-                            SizedBox(width: 15),
-
-                            Text(
-                              "Nov 23, 2026",
-                              style: TextStyle(
-                                color: AppColors.main,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-
-                        SizedBox(height: 20),
-
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.access_time,
+                      SizedBox(height: 20),
+                      Row(
+                        children: [
+                          Icon(Icons.access_time, color: AppColors.main),
+                          SizedBox(width: 15),
+                          Text(
+                            "8:00 PM",
+                            style: TextStyle(
                               color: AppColors.main,
-                              size: 24,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
                             ),
-
-                            SizedBox(width: 15),
-
-                            Text(
-                              "8:00 PM",
-                              style: TextStyle(
-                                color: AppColors.main,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
 
                 SizedBox(height: 40),
-
                 Row(
                   children: [
                     Expanded(
@@ -211,13 +187,12 @@ class _DetailsState extends State<Details> {
                     ),
 
                     SizedBox(width: 15),
-
                     Expanded(
                       child: SizedBox(
                         height: 48,
 
                         child: ElevatedButton(
-                          onPressed: click,
+                          onPressed: deleteMedicine,
 
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.grey,
@@ -243,7 +218,6 @@ class _DetailsState extends State<Details> {
                     ),
                   ],
                 ),
-
                 SizedBox(height: 25),
               ],
             ),
