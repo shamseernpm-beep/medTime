@@ -139,7 +139,7 @@ class _LoginState extends State<Login> {
                       buttonText: "Login",
                       onPressed: () {
                         if (formKey.currentState!.validate()) {
-                          MovePage.gotoNavigationBar(context);
+                          login();
                         }
                       },
                     ),

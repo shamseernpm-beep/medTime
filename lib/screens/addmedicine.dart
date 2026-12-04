@@ -42,7 +42,6 @@ class _AddState extends State<Add> {
       firstDate: isStartDate ? DateTime(2020) : (startDate ?? DateTime(2020)),
       lastDate: DateTime(2035),
     );
-
     if (pickedDate != null) {
       setState(() {
         if (isStartDate) {
@@ -181,7 +180,6 @@ class _AddState extends State<Add> {
                         });
                       },
                     ),
-
                     SizedBox(width: 10),
 
                     DosageButton(
@@ -193,7 +191,6 @@ class _AddState extends State<Add> {
                         });
                       },
                     ),
-
                     SizedBox(width: 10),
 
                     DosageButton(
@@ -207,7 +204,6 @@ class _AddState extends State<Add> {
                     ),
                   ],
                 ),
-
                 SizedBox(height: 30),
 
                 Align(
