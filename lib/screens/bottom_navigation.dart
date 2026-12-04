@@ -39,7 +39,6 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
         selectedFontSize: 12,
         unselectedFontSize: 11,
-
         showUnselectedLabels: true,
 
         items: [
