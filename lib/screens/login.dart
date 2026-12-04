@@ -25,6 +25,22 @@ class _LoginState extends State<Login> {
     super.dispose();
   }
 
+  Future<void> login() async {
+    final save = await SharedPreferences.getInstance();
+
+    String? saveEmail = save.getString("email");
+    String? savePassword = save.getString("password");
+
+    if (emailControlle.text == saveEmail &&
+        passwordController.text == savePassword) {
+      await save.setBool("isLogged", true);
+      MovePage.gotoNavigationBar(context);
+    } else {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Invalid enamil or password")));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

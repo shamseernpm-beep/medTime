@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:med_time/routes/navigator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:med_time/screens/login.dart';
 
@@ -15,11 +17,22 @@ class _SplashState extends State<Splash> {
   initState() {
     super.initState();
     Timer(Duration(seconds: 3), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => Login()),
-      );
+      check();
     });
+  }
+
+  Future<void> check() async {
+    final save = await SharedPreferences.getInstance();
+
+    bool isLogged = save.getBool("isLogged") ?? false;
+
+    if (!mounted) return;
+
+    if (isLogged) {
+      MovePage.gotoNavigationBar(context);
+    } else {
+      MovePage.gotoLogin(context);
+    }
   }
 
   @override

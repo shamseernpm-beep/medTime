@@ -198,9 +198,9 @@ class _SignupState extends State<Signup> {
                   ),
                   child: CustomButton(
                     buttonText: "Create Account",
-                    onPressed: () {
+                    onPressed: () async {
                       if (formKey.currentState!.validate()) {
-                        save();
+                        await save();
                       }
                     },
                   ),
