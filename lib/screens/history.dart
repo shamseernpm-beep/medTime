@@ -170,9 +170,7 @@ class _HistoryState extends State<History> {
                         itemCount: history.length,
                         itemBuilder: (context, index) {
                           final medicine = history[index];
-
                           bool isTaken = medicine["status"] == "Taken";
-
                           return Container(
                             margin: EdgeInsets.only(bottom: 15),
                             padding: EdgeInsets.all(15),
@@ -194,9 +192,7 @@ class _HistoryState extends State<History> {
                                     'assets/images/medicinelogo.png',
                                   ),
                                 ),
-
                                 SizedBox(width: 12),
-
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -228,7 +224,6 @@ class _HistoryState extends State<History> {
                                     ],
                                   ),
                                 ),
-
                                 Container(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: 10,

@@ -3,6 +3,7 @@ import 'package:med_time/color/color.dart';
 import 'package:med_time/routes/navigator.dart';
 import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:med_time/Widgets/custom_textform.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Signup extends StatefulWidget {
   const Signup({super.key});
@@ -30,6 +31,17 @@ class _SignupState extends State<Signup> {
     passwordController.dispose();
     confirmPasswordController.dispose();
     super.dispose();
+  }
+
+  Future<void> save() async {
+    final save = await SharedPreferences.getInstance();
+
+    await save.setString("name", nameController.text);
+    await save.setString("email", emailController.text);
+
+    await save.setString("password", passwordController.text);
+
+    MovePage.gotoLogin(context);
   }
 
   @override
@@ -188,13 +200,13 @@ class _SignupState extends State<Signup> {
                     buttonText: "Create Account",
                     onPressed: () {
                       if (formKey.currentState!.validate()) {
-                        MovePage.gotoLogin(context);
+                        save();
                       }
                     },
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
 
                 Padding(
                   padding: const EdgeInsets.only(top: 10, bottom: 20),
