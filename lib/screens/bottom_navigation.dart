@@ -33,7 +33,6 @@ class _BottomNavigationState extends State<BottomNavigation> {
         },
 
         type: BottomNavigationBarType.fixed,
-
         backgroundColor: Colors.white,
         selectedItemColor: AppColors.main,
         unselectedItemColor: Colors.grey,
