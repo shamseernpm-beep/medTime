@@ -29,7 +29,7 @@ class CustomTextForm extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         prefixIcon: Icon(prefixIcon),
-        suffixIcon: suffixIcon, // Added this
+        suffixIcon: suffixIcon,
         filled: true,
         fillColor: const Color.fromARGB(255, 214, 226, 215),
         contentPadding: const EdgeInsets.symmetric(

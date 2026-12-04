@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:med_time/view/splash.dart';
+import 'package:med_time/screens/splash.dart';
 
 void main() {
   runApp(MedTime());

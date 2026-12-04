@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:med_time/navigator/navigator.dart';
+import 'package:med_time/routes/navigator.dart';
 
 class Medicines extends StatefulWidget {
   const Medicines({super.key});

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:med_time/view/addmedicine.dart';
-import 'package:med_time/view/bottom_navigation.dart';
-import 'package:med_time/view/details.dart';
-import 'package:med_time/view/home.dart';
-import 'package:med_time/view/login.dart';
-import 'package:med_time/view/signup.dart';
+import 'package:med_time/screens/addmedicine.dart';
+import 'package:med_time/screens/bottom_navigation.dart';
+import 'package:med_time/screens/details.dart';
+import 'package:med_time/screens/home.dart';
+import 'package:med_time/screens/login.dart';
+import 'package:med_time/screens/signup.dart';
 
 class MovePage {
   static void gotoSignup(BuildContext context) {

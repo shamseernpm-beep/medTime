@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 
-import 'package:med_time/view/home.dart';
-import 'package:med_time/view/medicines.dart';
-import 'package:med_time/view/history.dart';
-import 'package:med_time/view/more.dart';
+import 'package:med_time/screens/home.dart';
+import 'package:med_time/screens/medicines.dart';
+import 'package:med_time/screens/history.dart';
+import 'package:med_time/screens/more.dart';
 
 class BottomNavigation extends StatefulWidget {
   const BottomNavigation({super.key});

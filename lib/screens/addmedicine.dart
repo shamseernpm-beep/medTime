@@ -5,7 +5,7 @@ import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/Widgets/date_field.dart';
 import 'package:med_time/Widgets/time_field.dart';
-import 'package:med_time/navigator/navigator.dart';
+import 'package:med_time/routes/navigator.dart';
 
 class Add extends StatefulWidget {
   const Add({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
-import 'package:med_time/navigator/navigator.dart';
+import 'package:med_time/routes/navigator.dart';
 import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:med_time/Widgets/custom_textform.dart';
 
@@ -73,15 +73,11 @@ class _SignupState extends State<Signup> {
                 const SizedBox(height: 30),
 
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 8,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                   child: Form(
                     key: formKey,
                     child: Column(
                       children: [
-                        // Full Name
                         CustomTextForm(
                           controller: nameController,
                           hintText: "Full Name",
@@ -94,16 +90,15 @@ class _SignupState extends State<Signup> {
                           },
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15),
 
-                        // Email
                         CustomTextForm(
                           controller: emailController,
                           hintText: "Email Address",
                           prefixIcon: Icons.email_outlined,
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
+                            if (value == null || value.isEmpty) {
                               return "Please enter your email";
                             }
 
@@ -115,9 +110,8 @@ class _SignupState extends State<Signup> {
                           },
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15),
 
-                        // Password
                         CustomTextForm(
                           controller: passwordController,
                           hintText: "Password",
@@ -148,9 +142,8 @@ class _SignupState extends State<Signup> {
                           },
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15),
 
-                        // Confirm Password
                         CustomTextForm(
                           controller: confirmPasswordController,
                           hintText: "Confirm Password",
@@ -173,11 +166,9 @@ class _SignupState extends State<Signup> {
                             if (value == null || value.isEmpty) {
                               return "Please confirm your password";
                             }
-
                             if (value != passwordController.text) {
                               return "Passwords do not match";
                             }
-
                             return null;
                           },
                         ),
@@ -186,7 +177,7 @@ class _SignupState extends State<Signup> {
                   ),
                 ),
 
-                const SizedBox(height: 30),
+                SizedBox(height: 30),
 
                 Padding(
                   padding: const EdgeInsets.symmetric(
