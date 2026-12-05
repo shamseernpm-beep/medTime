@@ -76,18 +76,15 @@ class _AddState extends State<Add> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/images/background.png'),
             fit: BoxFit.cover,
           ),
         ),
-
         child: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.all(10),
-
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -99,7 +96,6 @@ class _AddState extends State<Add> {
                       },
                       icon: Icon(Icons.arrow_back_ios),
                     ),
-
                     Expanded(
                       child: Center(
                         child: Text(
@@ -114,14 +110,11 @@ class _AddState extends State<Add> {
                     ),
                   ],
                 ),
-
                 SizedBox(height: 20),
-
                 Center(
                   child: CircleAvatar(
                     radius: 55,
                     backgroundColor: AppColors.main,
-
                     child: ClipOval(
                       child: Image.asset(
                         'assets/images/medicinelogo.png',
@@ -132,9 +125,7 @@ class _AddState extends State<Add> {
                     ),
                   ),
                 ),
-
                 SizedBox(height: 30),
-
                 Form(
                   key: formKey,
                   child: Column(
@@ -151,14 +142,11 @@ class _AddState extends State<Add> {
                           return null;
                         },
                       ),
-
                       SizedBox(height: 20),
                     ],
                   ),
                 ),
-
                 SizedBox(height: 30),
-
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -166,9 +154,7 @@ class _AddState extends State<Add> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
-
                 SizedBox(height: 15),
-
                 Row(
                   children: [
                     DosageButton(
