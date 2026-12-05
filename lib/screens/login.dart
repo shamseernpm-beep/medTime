@@ -84,7 +84,6 @@ class _LoginState extends State<Login> {
 
                   SizedBox(height: 20),
 
-                  // Email
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,
