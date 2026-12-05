@@ -65,7 +65,6 @@ class _LoginState extends State<Login> {
                     width: 150,
                     height: 150,
                   ),
-
                   SizedBox(height: 10),
 
                   Text(
