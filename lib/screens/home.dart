@@ -87,7 +87,6 @@ class _HomeState extends State<Home> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-
                 SizedBox(height: 15),
 
                 MedicineCard(
