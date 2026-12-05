@@ -79,7 +79,6 @@ class _HomeState extends State<Home> {
 
                 SizedBox(height: 25),
 
-                // Date Card
                 DateCard(date: getTodayDate()),
 
                 SizedBox(height: 25),
