@@ -207,7 +207,6 @@ class _AddState extends State<Add> {
                     selectDate(true);
                   },
                 ),
-
                 SizedBox(height: 15),
 
                 CustomDateField(
@@ -217,7 +216,6 @@ class _AddState extends State<Add> {
                     selectDate(false);
                   },
                 ),
-
                 SizedBox(height: 30),
 
                 Align(
