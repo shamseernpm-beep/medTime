@@ -13,8 +13,10 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
-  final TextEditingController emailControlle = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  final emailControlle = TextEditingController();
+  final passwordController = TextEditingController();
+
+  final newPass = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
 
@@ -47,9 +49,13 @@ class _LoginState extends State<Login> {
     String? savedEmail = check.getString("email");
 
     if (emailControlle.text == savedEmail) {
-      print("Email matched");
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Email matched")));
+
+      newPassword();
     } else {
-      print("Email not matched");
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Email not matched")));
     }
   }
 
@@ -73,6 +79,34 @@ class _LoginState extends State<Login> {
                 checkEmail();
               },
               child: Text("Reset Password"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void newPassword() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("Create New Password"),
+          content: TextFormField(
+            controller: newPass,
+            decoration: InputDecoration(
+              hintText: "Enter new password",
+              prefixIcon: Icon(Icons.lock),
+              border: OutlineInputBorder(),
+            ),
+            obscureText: true,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                // We will add the save logic next.
+              },
+              child: Text("Save Password"),
             ),
           ],
         );
