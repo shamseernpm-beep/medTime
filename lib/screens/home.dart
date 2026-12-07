@@ -65,12 +65,16 @@ class _HomeState extends State<Home> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            "Hello,$userName!",
-                            style: TextStyle(
-                              fontSize: 30,
-                              color: AppColors.black,
-                              height: 1,
+                          Flexible(
+                            child: FittedBox(
+                              child: Text(
+                                "Hello,$userName!",
+                                style: TextStyle(
+                                  fontSize: 30,
+                                  color: AppColors.black,
+                                  height: 1,
+                                ),
+                              ),
                             ),
                           ),
 
