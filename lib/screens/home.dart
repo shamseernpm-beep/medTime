@@ -90,7 +90,7 @@ class _HomeState extends State<Home> {
                 SizedBox(height: 15),
 
                 MedicineCard(
-                  medicineName: "Paracetamol ",
+                  medicineName: "Paracetamol",
                   dosage: "1 Tablet",
                   time: "02:30 PM",
 
