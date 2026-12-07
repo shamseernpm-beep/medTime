@@ -49,9 +49,7 @@ class _LoginState extends State<Login> {
     String? savedEmail = check.getString("email");
 
     if (emailControlle.text == savedEmail) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text("Email matched")));
-
+      Navigator.pop(context);
       newPassword();
     } else {
       ScaffoldMessenger.of(context)
@@ -104,7 +102,7 @@ class _LoginState extends State<Login> {
           actions: [
             TextButton(
               onPressed: () {
-                // We will add the save logic next.
+                saveNewPass();
               },
               child: Text("Save Password"),
             ),
@@ -112,6 +110,17 @@ class _LoginState extends State<Login> {
         );
       },
     );
+  }
+
+  Future<void> saveNewPass() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setString("password", newPass.text);
+
+    Navigator.pop(context);
+
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text("Password changed successfully")));
   }
 
   @override
