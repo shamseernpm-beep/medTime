@@ -68,7 +68,7 @@ class _HomeState extends State<Home> {
                           Flexible(
                             child: FittedBox(
                               child: Text(
-                                "Hello,$userName!",
+                                "Hello,$userName! ",
                                 style: TextStyle(
                                   fontSize: 30,
                                   color: AppColors.black,
