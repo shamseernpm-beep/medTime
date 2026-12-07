@@ -41,19 +41,38 @@ class _LoginState extends State<Login> {
     }
   }
 
+  Future<void> checkEmail() async {
+    final check = await SharedPreferences.getInstance();
+
+    String? savedEmail = check.getString("email");
+
+    if (emailControlle.text == savedEmail) {
+      print("Email matched");
+    } else {
+      print("Email not matched");
+    }
+  }
+
   void forgotPassword() {
     showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
           title: Text("Forgot Password"),
-          content: Text("Enter your registered email"),
+          content: TextFormField(
+            controller: emailControlle,
+            decoration: InputDecoration(
+              hintText: "Enter your registered email",
+              prefixIcon: Icon(Icons.email),
+              border: OutlineInputBorder(),
+            ),
+          ),
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.pop(context);
+                checkEmail();
               },
-              child: Text("Cancel"),
+              child: Text("Reset Password"),
             ),
           ],
         );
@@ -166,7 +185,9 @@ class _LoginState extends State<Login> {
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        forgotPassword();
+                      },
                       child: Text(
                         "Forgot Password?",
                         style: TextStyle(
