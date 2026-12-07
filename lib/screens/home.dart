@@ -5,6 +5,7 @@ import 'package:med_time/routes/navigator.dart';
 import 'package:med_time/widgets/date_card.dart';
 import 'package:med_time/Widgets/medicine_card.dart';
 import 'package:med_time/Widgets/elevatedbutton.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -14,6 +15,22 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  String userName = "";
+
+  Future<void> getUserName() async {
+    final name = await SharedPreferences.getInstance();
+
+    setState(() {
+      userName = name.getString("name") ?? "";
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getUserName();
+  }
+
   String getTodayDate() {
     DateTime now = DateTime.now();
 
@@ -49,7 +66,7 @@ class _HomeState extends State<Home> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Hello,Riswan!",
+                            "Hello,$userName!",
                             style: TextStyle(
                               fontSize: 30,
                               color: AppColors.black,
