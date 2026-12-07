@@ -43,20 +43,6 @@ class _LoginState extends State<Login> {
     }
   }
 
-  Future<void> checkEmail() async {
-    final check = await SharedPreferences.getInstance();
-
-    String? savedEmail = check.getString("email");
-
-    if (emailControlle.text == savedEmail) {
-      Navigator.pop(context);
-      newPassword();
-    } else {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text("Email not matched")));
-    }
-  }
-
   void forgotPassword() {
     showDialog(
       context: context,
@@ -82,6 +68,20 @@ class _LoginState extends State<Login> {
         );
       },
     );
+  }
+
+  Future<void> checkEmail() async {
+    final check = await SharedPreferences.getInstance();
+
+    String? savedEmail = check.getString("email");
+
+    if (emailControlle.text == savedEmail) {
+      Navigator.pop(context);
+      newPassword();
+    } else {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Email not matched")));
+    }
   }
 
   void newPassword() {
