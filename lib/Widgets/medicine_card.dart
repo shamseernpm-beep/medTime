@@ -105,7 +105,6 @@ class MedicineCard extends StatelessWidget {
                     child: Text("Taken"),
                   ),
                 ),
-
                 SizedBox(width: 12),
 
                 Expanded(
