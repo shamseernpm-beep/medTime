@@ -150,7 +150,6 @@ class _SignupState extends State<Signup> {
                             return null;
                           },
                         ),
-
                         SizedBox(height: 15),
 
                         CustomTextForm(
@@ -187,7 +186,6 @@ class _SignupState extends State<Signup> {
                     ),
                   ),
                 ),
-
                 SizedBox(height: 30),
 
                 Padding(
@@ -201,7 +199,6 @@ class _SignupState extends State<Signup> {
                     },
                   ),
                 ),
-
                 SizedBox(height: 20),
 
                 Row(
@@ -211,7 +208,6 @@ class _SignupState extends State<Signup> {
                       "Already have an account?",
                       style: TextStyle(fontSize: 15, color: AppColors.black),
                     ),
-
                     TextButton(
                       onPressed: () {
                         MovePage.gotoLogin(context);
