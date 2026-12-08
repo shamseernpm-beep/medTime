@@ -62,32 +62,32 @@ class _HomeState extends State<Home> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Flexible(
-                            child: FittedBox(
-                              child: Text(
-                                "Hello,$userName! ",
-                                style: TextStyle(
-                                  fontSize: 30,
-                                  color: AppColors.black,
-                                  height: 1,
-                                ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Hello,$userName! ",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 30,
+                                color: AppColors.black,
+                                height: 1,
                               ),
                             ),
-                          ),
 
-                          SizedBox(height: 5),
+                            SizedBox(height: 5),
 
-                          Text(
-                            "Take care of your health",
-                            style: TextStyle(
-                              color: AppColors.black,
-                              fontSize: 15,
+                            Text(
+                              "Take care of your health",
+                              style: TextStyle(
+                                color: AppColors.black,
+                                fontSize: 15,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
 
                       CircleAvatar(
