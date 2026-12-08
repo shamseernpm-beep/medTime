@@ -13,11 +13,10 @@ class Signup extends StatefulWidget {
 }
 
 class _SignupState extends State<Signup> {
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController =
-      TextEditingController();
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
 
@@ -34,12 +33,11 @@ class _SignupState extends State<Signup> {
   }
 
   Future<void> save() async {
-    final save = await SharedPreferences.getInstance();
+    final prefs = await SharedPreferences.getInstance();
 
-    await save.setString("name", nameController.text);
-    await save.setString("email", emailController.text);
-
-    await save.setString("password", passwordController.text);
+    await prefs.setString("name", nameController.text);
+    await prefs.setString("email", emailController.text);
+    await prefs.setString("password", passwordController.text);
 
     MovePage.gotoLogin(context);
   }
@@ -50,17 +48,19 @@ class _SignupState extends State<Signup> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
+
+        decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/images/background.png'),
             fit: BoxFit.cover,
           ),
         ),
+
         child: SingleChildScrollView(
           child: Center(
             child: Column(
               children: [
-                const SizedBox(height: 40),
+                SizedBox(height: 40),
 
                 Image.asset(
                   'assets/images/medicine.png',
@@ -77,15 +77,12 @@ class _SignupState extends State<Signup> {
                   ),
                 ),
 
-                const Text(
-                  "join medTime today",
-                  style: TextStyle(fontSize: 17),
-                ),
+                Text("Join medTime today", style: TextStyle(fontSize: 17)),
 
                 SizedBox(height: 30),
 
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  padding: EdgeInsets.symmetric(horizontal: 20),
                   child: Form(
                     key: formKey,
                     child: Column(
@@ -95,7 +92,7 @@ class _SignupState extends State<Signup> {
                           hintText: "Full Name",
                           prefixIcon: Icons.person_outline,
                           validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
+                            if (value == null || value.isEmpty) {
                               return "Please enter your full name";
                             }
                             return null;
@@ -178,9 +175,11 @@ class _SignupState extends State<Signup> {
                             if (value == null || value.isEmpty) {
                               return "Please confirm your password";
                             }
+
                             if (value != passwordController.text) {
                               return "Passwords do not match";
                             }
+
                             return null;
                           },
                         ),
@@ -192,10 +191,7 @@ class _SignupState extends State<Signup> {
                 SizedBox(height: 30),
 
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 8,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 20),
                   child: CustomButton(
                     buttonText: "Create Account",
                     onPressed: () async {
@@ -208,32 +204,31 @@ class _SignupState extends State<Signup> {
 
                 SizedBox(height: 20),
 
-                Padding(
-                  padding: const EdgeInsets.only(top: 10, bottom: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Already have an account?",
-                        style: TextStyle(fontSize: 15, color: AppColors.black),
-                      ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Already have an account?",
+                      style: TextStyle(fontSize: 15, color: AppColors.black),
+                    ),
 
-                      TextButton(
-                        onPressed: () {
-                          MovePage.gotoLogin(context);
-                        },
-                        child: const Text(
-                          "Login",
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Color(0xFF258F78),
-                            fontWeight: FontWeight.bold,
-                          ),
+                    TextButton(
+                      onPressed: () {
+                        MovePage.gotoLogin(context);
+                      },
+                      child: Text(
+                        "Login",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFF258F78),
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
+
+                SizedBox(height: 20),
               ],
             ),
           ),
