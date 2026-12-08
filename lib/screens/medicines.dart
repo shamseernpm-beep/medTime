@@ -153,11 +153,12 @@ class _MedicineListState extends State<Medicines> {
                       child: ListView.builder(
                         itemCount: medicines.length,
                         itemBuilder: (context, index) {
+                          final medicine = medicines[index];
                           return MedicineListCard(
-                            medicineName: medicines[index]["name"]!,
-                            dosage: medicines[index]["dosage"]!,
-                            date: medicines[index]["date"]!,
-                            time: medicines[index]["time"]!,
+                            medicineName: medicine["name"]!,
+                            dosage: medicine["dosage"]!,
+                            date: medicine["date"]!,
+                            time: medicine["time"]!,
                             onEdit: () {
                               MovePage.gotoAddpage(context);
                             },
