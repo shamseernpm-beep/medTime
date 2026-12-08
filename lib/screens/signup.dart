@@ -82,7 +82,7 @@ class _SignupState extends State<Signup> {
                   style: TextStyle(fontSize: 17),
                 ),
 
-                const SizedBox(height: 30),
+                SizedBox(height: 30),
 
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
