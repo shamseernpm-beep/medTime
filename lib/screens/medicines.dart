@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/routes/navigator.dart';
+import 'package:med_time/Widgets/list_medicine.dart';
 
 class Medicines extends StatefulWidget {
   const Medicines({super.key});
@@ -152,137 +153,17 @@ class _MedicineListState extends State<Medicines> {
                       child: ListView.builder(
                         itemCount: medicines.length,
                         itemBuilder: (context, index) {
-                          final medicine = medicines[index];
-
-                          return Container(
-                            margin: EdgeInsets.only(bottom: 15),
-                            padding: EdgeInsets.all(15),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(15),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.grey,
-                                  blurRadius: 10,
-                                  spreadRadius: 2,
-                                  offset: Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      height: 65,
-                                      width: 65,
-                                      padding: EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFE6F7F4),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Image.asset(
-                                        'assets/images/medicinelogo.png',
-                                      ),
-                                    ),
-
-                                    SizedBox(width: 15),
-
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            medicine["name"]!,
-                                            style: TextStyle(
-                                              fontSize: 17,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                          SizedBox(height: 8),
-                                          Container(
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: 10,
-                                              vertical: 5,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: Color(0xFFE6F7F4),
-                                              borderRadius:
-                                                  BorderRadius.circular(6),
-                                            ),
-                                            child: Text(
-                                              medicine["dosage"]!,
-                                              style: TextStyle(
-                                                color: Color(0xFF03BFA8),
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 12,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-
-                                    IconButton(
-                                      onPressed: () {
-                                        MovePage.gotoAddpage(context);
-                                      },
-                                      icon: Icon(
-                                        Icons.edit_outlined,
-                                        color: Color(0xFF03BFA8),
-                                      ),
-                                    ),
-
-                                    IconButton(
-                                      onPressed: () {
-                                        click();
-                                      },
-                                      icon: Icon(
-                                        Icons.delete_outline,
-                                        color: Colors.redAccent,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-
-                                SizedBox(height: 15),
-                                Divider(height: 1),
-                                SizedBox(height: 12),
-
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.calendar_month_outlined,
-                                      size: 17,
-                                      color: Colors.grey,
-                                    ),
-                                    SizedBox(width: 6),
-                                    Text(
-                                      medicine["date"]!,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.grey,
-                                      ),
-                                    ),
-                                    Spacer(),
-                                    Icon(
-                                      Icons.access_time,
-                                      size: 17,
-                                      color: Colors.grey,
-                                    ),
-                                    SizedBox(width: 6),
-                                    Text(
-                                      medicine["time"]!,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.grey,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
+                          return MedicineListCard(
+                            medicineName: medicines[index]["name"]!,
+                            dosage: medicines[index]["dosage"]!,
+                            date: medicines[index]["date"]!,
+                            time: medicines[index]["time"]!,
+                            onEdit: () {
+                              MovePage.gotoAddpage(context);
+                            },
+                            onDelete: () {
+                              click();
+                            },
                           );
                         },
                       ),
