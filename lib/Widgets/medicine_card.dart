@@ -63,7 +63,6 @@ class MedicineCard extends StatelessWidget {
                         dosage,
                         style: TextStyle(fontSize: 14, color: AppColors.black),
                       ),
-
                       SizedBox(height: 8),
 
                       Row(
