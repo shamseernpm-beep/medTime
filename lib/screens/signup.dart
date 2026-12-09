@@ -55,7 +55,6 @@ class _SignupState extends State<Signup> {
             fit: BoxFit.cover,
           ),
         ),
-
         child: SingleChildScrollView(
           child: Center(
             child: Column(
@@ -142,8 +141,8 @@ class _SignupState extends State<Signup> {
                               return "Please enter your password";
                             }
 
-                            if (value.length < 6) {
-                              return "Password must contain at least 6 characters";
+                            if (value.length < 4) {
+                              return "Password must contain at least 4 characters";
                             }
                             return null;
                           },
