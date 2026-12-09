@@ -36,6 +36,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
         backgroundColor: Colors.white,
         selectedItemColor: AppColors.main,
         unselectedItemColor: Colors.grey,
+
         selectedFontSize: 12,
         unselectedFontSize: 11,
         showUnselectedLabels: true,
