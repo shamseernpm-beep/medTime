@@ -60,7 +60,6 @@ class _DetailsState extends State<Details> {
                   },
                   icon: Icon(Icons.arrow_back_ios),
                 ),
-
                 SizedBox(height: 25),
                 Center(
                   child: CircleAvatar(
