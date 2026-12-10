@@ -44,7 +44,6 @@ class MedicineCard extends StatelessWidget {
                 ),
 
                 SizedBox(width: 15),
-
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
