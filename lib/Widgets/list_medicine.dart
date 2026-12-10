@@ -113,11 +113,8 @@ class MedicineListCard extends StatelessWidget {
               SizedBox(width: 6),
               Text(date, style: TextStyle(fontSize: 12, color: Colors.grey)),
               Spacer(),
-
               Icon(Icons.access_time, size: 17, color: Colors.grey),
-
               SizedBox(width: 6),
-
               Text(time, style: TextStyle(fontSize: 12, color: Colors.grey)),
             ],
           ),
