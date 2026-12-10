@@ -42,6 +42,7 @@ class MedicineCard extends StatelessWidget {
                   height: 75,
                   fit: BoxFit.contain,
                 ),
+
                 SizedBox(width: 15),
 
                 Expanded(
