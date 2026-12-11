@@ -118,7 +118,6 @@ class _DetailsState extends State<Details> {
                             Icons.calendar_month_outlined,
                             color: AppColors.main,
                           ),
-
                           SizedBox(width: 15),
 
                           Text(
@@ -131,8 +130,8 @@ class _DetailsState extends State<Details> {
                           ),
                         ],
                       ),
-
                       SizedBox(height: 20),
+
                       Row(
                         children: [
                           Icon(Icons.access_time, color: AppColors.main),
@@ -157,7 +156,6 @@ class _DetailsState extends State<Details> {
                     Expanded(
                       child: SizedBox(
                         height: 48,
-
                         child: ElevatedButton(
                           onPressed: () {
                             MovePage.gotoAddpage(context);
@@ -190,15 +188,11 @@ class _DetailsState extends State<Details> {
                     Expanded(
                       child: SizedBox(
                         height: 48,
-
                         child: ElevatedButton(
                           onPressed: deleteMedicine,
-
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.grey,
                             foregroundColor: Colors.red,
-                            elevation: 0,
-
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                               side: BorderSide(color: Colors.red),
