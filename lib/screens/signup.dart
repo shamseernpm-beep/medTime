@@ -1,10 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/model/user_model.dart';
 import 'package:med_time/routes/navigator.dart';
 import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:med_time/Widgets/custom_textform.dart';
+import 'package:med_time/service/user_service.dart';
 
 class Signup extends StatefulWidget {
   const Signup({super.key});
@@ -14,6 +16,8 @@ class Signup extends StatefulWidget {
 }
 
 class _SignupState extends State<Signup> {
+  final service = UserService();
+
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -34,17 +38,15 @@ class _SignupState extends State<Signup> {
   }
 
   Future<void> save() async {
-    final Box<UserModel> userList = Hive.box<UserModel>("users");
-
     UserModel newUser = UserModel(
-      id: ,
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
       name: nameController.text,
       email: emailController.text,
-      password: passwordController.text
+      password: passwordController.text,
     );
-   
-   await userList.add(newUser);
-   
+
+    await service.adduser(newUser);
+
     MovePage.gotoLogin(context);
   }
 
