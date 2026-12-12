@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/routes/navigator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class More extends StatefulWidget {
   const More({super.key});
@@ -77,7 +78,12 @@ class _MoreState extends State<More> {
               child: Text("Cancel"),
             ),
             TextButton(
-              onPressed: () {
+              onPressed: () async {
+                final save = await SharedPreferences.getInstance();
+
+                await save.setBool("isLogged", false);
+                await save.remove("currentId");
+
                 Navigator.pop(context);
                 MovePage.gotoLogin(context);
               },

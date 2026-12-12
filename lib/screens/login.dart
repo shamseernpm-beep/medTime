@@ -87,11 +87,20 @@ class _LoginState extends State<Login> {
   }
 
   Future<void> checkEmail() async {
-    final check = await SharedPreferences.getInstance();
+    String email = emailControlle.text;
 
-    String? savedEmail = check.getString("email");
+    List<UserModel> users = service.getUser();
 
-    if (emailControlle.text == savedEmail) {
+    UserModel? matchedUser;
+
+    for (var user in users) {
+      if (user.email.toLowerCase() == email.toLowerCase()) {
+        matchedUser = user;
+        break;
+      }
+    }
+
+    if (matchedUser != null) {
       Navigator.pop(context);
       newPassword();
     } else {
@@ -129,9 +138,17 @@ class _LoginState extends State<Login> {
   }
 
   Future<void> saveNewPass() async {
-    final prefs = await SharedPreferences.getInstance();
+    String email = emailControlle.text;
 
-    await prefs.setString("password", newPass.text);
+    List<UserModel> users = service.getUser();
+
+    for (var user in users) {
+      if (user.email.toLowerCase() == email.toLowerCase()) {
+        user.password = newPass.text;
+
+        await user.save();
+      }
+    }
 
     Navigator.pop(context);
 
