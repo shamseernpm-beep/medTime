@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:med_time/color/color.dart';
+import 'package:med_time/model/user_model.dart';
 import 'package:med_time/routes/navigator.dart';
 import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:med_time/Widgets/custom_textform.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class Signup extends StatefulWidget {
   const Signup({super.key});
@@ -33,12 +34,17 @@ class _SignupState extends State<Signup> {
   }
 
   Future<void> save() async {
-    final prefs = await SharedPreferences.getInstance();
+    final Box<UserModel> userList = Hive.box<UserModel>("users");
 
-    await prefs.setString("name", nameController.text);
-    await prefs.setString("email", emailController.text);
-    await prefs.setString("password", passwordController.text);
-
+    UserModel newUser = UserModel(
+      id: ,
+      name: nameController.text,
+      email: emailController.text,
+      password: passwordController.text
+    );
+   
+   await userList.add(newUser);
+   
     MovePage.gotoLogin(context);
   }
 
