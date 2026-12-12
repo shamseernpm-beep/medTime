@@ -317,7 +317,6 @@ class _LoginState extends State<Login> {
                             color: AppColors.black,
                           ),
                         ),
-
                         TextButton(
                           onPressed: () {
                             MovePage.gotoSignup(context);
