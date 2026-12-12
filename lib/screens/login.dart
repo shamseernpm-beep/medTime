@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
+import 'package:med_time/model/user_model.dart';
 import 'package:med_time/routes/navigator.dart';
 import 'package:med_time/Widgets/elevatedbutton.dart';
+import 'package:med_time/service/user_service.dart';
 import 'package:med_time/Widgets/custom_textform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,6 +15,8 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
+  final service = UserService();
+
   final emailControlle = TextEditingController();
   final passwordController = TextEditingController();
 
@@ -28,18 +32,30 @@ class _LoginState extends State<Login> {
   }
 
   Future<void> login() async {
-    final save = await SharedPreferences.getInstance();
+    String email = emailControlle.text;
+    String password = passwordController.text;
 
-    String? saveEmail = save.getString("email");
-    String? savePassword = save.getString("password");
+    List<UserModel> users = service.getUser();
+    UserModel? currenrUser;
 
-    if (emailControlle.text == saveEmail &&
-        passwordController.text == savePassword) {
+    for (var user in users) {
+      if (user.email.toLowerCase() == email.toLowerCase() &&
+          user.password == password) {
+        currenrUser = user;
+        break;
+      }
+    }
+
+    if (currenrUser != null) {
+      final save = await SharedPreferences.getInstance();
+
       await save.setBool("isLogged", true);
+      await save.setString("currentUserId", currenrUser.id);
+
       MovePage.gotoNavigationBar(context);
     } else {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text("Invalid enamil or password")));
+          .showSnackBar(SnackBar(content: Text("Invalid email or Password")));
     }
   }
 
