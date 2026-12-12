@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:med_time/model/user_model.dart';
@@ -38,6 +36,17 @@ class _SignupState extends State<Signup> {
   }
 
   Future<void> save() async {
+    String email = emailController.text;
+
+    bool exists = service.isEmailExists(email);
+
+    if (exists) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("This email is already ergistered")),
+      );
+      return;
+    }
+
     UserModel newUser = UserModel(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       name: nameController.text,
