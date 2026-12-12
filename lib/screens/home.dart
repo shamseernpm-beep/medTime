@@ -115,8 +115,12 @@ class _HomeState extends State<Home> {
                   dosage: "1 Tablet",
                   time: "02:30 PM",
 
-                  onTaken: () {},
-                  onSkipped: () {},
+                  onTaken: () {
+                    MovePage.gotoHistory(context);
+                  },
+                  onSkipped: () {
+                    MovePage.gotoHistory(context);
+                  },
                   onPressed: () {
                     MovePage.gotoDetailspage(context);
                   },

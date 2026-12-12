@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:med_time/screens/addmedicine.dart';
 import 'package:med_time/screens/bottom_navigation.dart';
 import 'package:med_time/screens/details.dart';
+import 'package:med_time/screens/history.dart';
 import 'package:med_time/screens/home.dart';
 import 'package:med_time/screens/login.dart';
 import 'package:med_time/screens/signup.dart';
@@ -38,5 +39,9 @@ class MovePage {
       context,
       MaterialPageRoute(builder: (context) => BottomNavigation()),
     );
+  }
+
+  static void gotoHistory(BuildContext context) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) => History()));
   }
 }
