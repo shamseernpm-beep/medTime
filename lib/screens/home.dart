@@ -6,6 +6,8 @@ import 'package:med_time/widgets/date_card.dart';
 import 'package:med_time/Widgets/medicine_card.dart';
 import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:med_time/model/user_model.dart';
+import 'package:med_time/service/user_service.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -16,12 +18,20 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   String userName = "";
+  final service = UserService();
 
   Future<void> getUserName() async {
-    final name = await SharedPreferences.getInstance();
+    final save = await SharedPreferences.getInstance();
 
+    String? userId = save.getString("currentUserId");
+
+    if (userId == null) return;
+
+    List<UserModel> users = service.getUser();
+
+    UserModel currentUser = users.firstWhere((user) => user.id == userId);
     setState(() {
-      userName = name.getString("name") ?? "";
+      userName = currentUser.name;
     });
   }
 
