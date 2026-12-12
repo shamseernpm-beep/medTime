@@ -257,7 +257,6 @@ class _LoginState extends State<Login> {
                       },
                     ),
                   ),
-
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: TextButton(
