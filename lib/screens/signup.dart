@@ -164,7 +164,6 @@ class _SignupState extends State<Signup> {
                           },
                         ),
                         SizedBox(height: 15),
-
                         CustomTextForm(
                           controller: confirmPasswordController,
                           hintText: "Confirm Password",
