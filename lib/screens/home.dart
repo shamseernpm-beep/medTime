@@ -29,10 +29,20 @@ class _HomeState extends State<Home> {
 
     List<UserModel> users = service.getUser();
 
-    UserModel currentUser = users.firstWhere((user) => user.id == userId);
-    setState(() {
-      userName = currentUser.name;
-    });
+    UserModel? currentUser;
+
+    for (var user in users) {
+      if (user.id == userId) {
+        currentUser = user;
+        break;
+      }
+    }
+
+    if (currentUser != null) {
+      setState(() {
+        userName = currentUser!.name;
+      });
+    }
   }
 
   @override
