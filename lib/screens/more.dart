@@ -83,7 +83,6 @@ class _MoreState extends State<More> {
 
                 await save.setBool("isLogged", false);
                 await save.remove("currentId");
-
                 Navigator.pop(context);
                 MovePage.gotoLogin(context);
               },
