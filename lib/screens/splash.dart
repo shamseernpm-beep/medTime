@@ -24,7 +24,6 @@ class _SplashState extends State<Splash> {
     final save = await SharedPreferences.getInstance();
 
     bool isLogged = save.getBool("isLogged") ?? false;
-
     if (!mounted) return;
 
     if (isLogged) {
