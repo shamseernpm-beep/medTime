@@ -88,7 +88,6 @@ class _LoginState extends State<Login> {
 
   Future<void> checkEmail() async {
     String email = emailControlle.text;
-
     List<UserModel> users = service.getUser();
 
     UserModel? matchedUser;
