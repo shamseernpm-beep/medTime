@@ -214,7 +214,6 @@ class _HistoryState extends State<History> {
                                     ],
                                   ),
                                 ),
-
                                 Container(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: 10,
