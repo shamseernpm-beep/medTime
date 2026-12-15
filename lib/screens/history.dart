@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:med_time/color/color.dart';
 import 'package:med_time/Widgets/status_card.dart';
 
 class History extends StatefulWidget {
