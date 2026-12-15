@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
+import 'package:med_time/Widgets/status_card.dart';
 
 class History extends StatefulWidget {
   const History({super.key});
@@ -50,6 +51,9 @@ class _HistoryState extends State<History> {
       return medicine["status"] == "Missed";
     }).length;
 
+    int skippedCount = history.where((medicine) {
+      return medicine["status"] == "Skipped";
+    }).length;
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -80,74 +84,32 @@ class _HistoryState extends State<History> {
                     Row(
                       children: [
                         Expanded(
-                          child: Container(
-                            padding: EdgeInsets.all(18),
-                            decoration: BoxDecoration(
-                              color: Color(0xFFE6F7F4),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              children: [
-                                Icon(
-                                  Icons.check_circle_outline,
-                                  color: Colors.green,
-                                  size: 30,
-                                ),
-                                SizedBox(height: 8),
-                                Text(
-                                  "$takenCount",
-                                  style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.green,
-                                  ),
-                                ),
-                                Text(
-                                  "Taken",
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: AppColors.black,
-                                  ),
-                                ),
-                              ],
-                            ),
+                          child: StatusCard(
+                            icon: Icons.check_circle_outline,
+                            count: takenCount,
+                            title: "Taken",
+                            color: Colors.green,
+                            backgroundColor: Color(0xFFE6F7F4),
                           ),
                         ),
-
-                        SizedBox(width: 15),
-
+                        SizedBox(width: 8),
                         Expanded(
-                          child: Container(
-                            padding: EdgeInsets.all(18),
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFFEEEE),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              children: [
-                                Icon(
-                                  Icons.cancel_outlined,
-                                  color: Colors.red,
-                                  size: 30,
-                                ),
-                                SizedBox(height: 8),
-                                Text(
-                                  "$missedCount",
-                                  style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.red,
-                                  ),
-                                ),
-                                Text(
-                                  "Missed",
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: AppColors.black,
-                                  ),
-                                ),
-                              ],
-                            ),
+                          child: StatusCard(
+                            icon: Icons.cancel_outlined,
+                            count: missedCount,
+                            title: "Missed",
+                            color: Colors.red,
+                            backgroundColor: Color(0xFFFFEEEE),
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Expanded(
+                          child: StatusCard(
+                            icon: Icons.skip_next,
+                            count: skippedCount,
+                            title: "Skipped",
+                            color: Colors.orange,
+                            backgroundColor: Color(0xFFFFF3E0),
                           ),
                         ),
                       ],
