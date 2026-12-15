@@ -18,6 +18,13 @@ class _HistoryState extends State<History> {
       "status": "Taken",
     },
     {
+      "name": "Vitamin D",
+      "dosage": "1 Tab",
+      "date": "04 Dec 2026",
+      "time": "10:00 AM",
+      "status": "Skipped",
+    },
+    {
       "name": "Vitamin C",
       "dosage": "2 Tab",
       "date": "03 Dec 2026",

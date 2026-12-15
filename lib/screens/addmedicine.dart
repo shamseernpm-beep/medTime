@@ -6,6 +6,10 @@ import 'package:med_time/color/color.dart';
 import 'package:med_time/Widgets/date_field.dart';
 import 'package:med_time/Widgets/time_field.dart';
 import 'package:med_time/routes/navigator.dart';
+import 'package:med_time/model/medicine_model.dart';
+import 'package:med_time/service/medicine_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 class Add extends StatefulWidget {
   const Add({super.key});
@@ -15,6 +19,47 @@ class Add extends StatefulWidget {
 }
 
 class _AddState extends State<Add> {
+  Future<void> saveMedicine() async {
+    if (!formKey.currentState!.validate()) {
+      return;
+    }
+
+    if (startDate == null || endDate == null || selectedTime == null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Please select dates and time")));
+      return;
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+    String? userId = prefs.getString("currentUserId");
+
+    if (userId == null) {
+      return;
+    }
+
+    MedicineModel medicine = MedicineModel(
+      id: Uuid().v4(),
+      userId: userId,
+      medicineName: medicineNameController.text,
+      dosage: selectedDosage,
+      startDate: startDate!,
+      endDate: endDate!,
+      hour: selectedTime!.hour,
+      minute: selectedTime!.minute,
+      status: "Pending",
+    );
+
+    await MedicineService().addMedicine(medicine);
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text("Medicine saved successfully")));
+
+    MovePage.gotoHome(context);
+  }
+
   final formKey = GlobalKey<FormState>();
 
   final medicineNameController = TextEditingController();
@@ -134,7 +179,6 @@ class _AddState extends State<Add> {
                         hintText: "Medicine Name",
                         controller: medicineNameController,
                         prefixIcon: Icons.medication_liquid_outlined,
-
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return "please enter medicine name";
@@ -237,7 +281,7 @@ class _AddState extends State<Add> {
                   buttonText: "Save Medicine",
                   onPressed: () {
                     if (formKey.currentState!.validate()) {
-                      MovePage.gotoHome(context);
+                      saveMedicine();
                     }
                   },
                 ),
