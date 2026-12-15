@@ -191,7 +191,6 @@ class _HistoryState extends State<History> {
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
-
                                       SizedBox(height: 5),
 
                                       Text(
