@@ -38,6 +38,13 @@ class _HistoryState extends State<History> {
       "time": "06:00 PM",
       "status": "Missed",
     },
+    {
+      "name": "Vitamin D",
+      "dosage": "1 Tab",
+      "date": "04 Dec 2026",
+      "time": "10:00 AM",
+      "status": "Skipped",
+    },
   ];
 
   @override
@@ -53,6 +60,7 @@ class _HistoryState extends State<History> {
     int skippedCount = history.where((medicine) {
       return medicine["status"] == "Skipped";
     }).length;
+
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -61,7 +69,6 @@ class _HistoryState extends State<History> {
             fit: BoxFit.cover,
           ),
         ),
-
         child: Column(
           children: [
             AppBar(
@@ -131,7 +138,23 @@ class _HistoryState extends State<History> {
                         itemCount: history.length,
                         itemBuilder: (context, index) {
                           final medicine = history[index];
-                          bool isTaken = medicine["status"] == "Taken";
+
+                          String status = medicine["status"]!;
+
+                          Color statusColor;
+                          Color statusBackground;
+
+                          if (status == "Taken") {
+                            statusColor = Colors.green;
+                            statusBackground = Color(0xFFE6F7F4);
+                          } else if (status == "Missed") {
+                            statusColor = Colors.red;
+                            statusBackground = Color(0xFFFFEEEE);
+                          } else {
+                            statusColor = Colors.orange;
+                            statusBackground = Color(0xFFFFF3E0);
+                          }
+
                           return Container(
                             margin: EdgeInsets.only(bottom: 15),
                             padding: EdgeInsets.all(15),
@@ -153,7 +176,9 @@ class _HistoryState extends State<History> {
                                     'assets/images/medicinelogo.png',
                                   ),
                                 ),
+
                                 SizedBox(width: 12),
+
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -166,7 +191,9 @@ class _HistoryState extends State<History> {
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
+
                                       SizedBox(height: 5),
+
                                       Text(
                                         "${medicine["dosage"]}  •  ${medicine["date"]}",
                                         style: TextStyle(
@@ -174,7 +201,9 @@ class _HistoryState extends State<History> {
                                           color: Colors.grey,
                                         ),
                                       ),
+
                                       SizedBox(height: 5),
+
                                       Text(
                                         medicine["time"]!,
                                         style: TextStyle(
@@ -192,17 +221,13 @@ class _HistoryState extends State<History> {
                                     vertical: 6,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: isTaken
-                                        ? Color(0xFFE6F7F4)
-                                        : Color(0xFFFFEEEE),
+                                    color: statusBackground,
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
-                                    medicine["status"]!,
+                                    status,
                                     style: TextStyle(
-                                      color: isTaken
-                                          ? Colors.green
-                                          : Colors.red,
+                                      color: statusColor,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                     ),
