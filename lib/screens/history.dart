@@ -201,7 +201,6 @@ class _HistoryState extends State<History> {
                                           color: Colors.grey,
                                         ),
                                       ),
-
                                       SizedBox(height: 5),
 
                                       Text(
