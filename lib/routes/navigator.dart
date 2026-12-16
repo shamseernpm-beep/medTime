@@ -26,8 +26,11 @@ class MovePage {
     );
   }
 
-  static void gotoAddpage(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => Add()));
+  static Future<void> gotoAddpage(BuildContext context) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => Add()),
+    );
   }
 
   static void gotoDetailspage(BuildContext context) {

@@ -8,6 +8,8 @@ import 'package:med_time/Widgets/elevatedbutton.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:med_time/model/user_model.dart';
 import 'package:med_time/service/user_service.dart';
+import 'package:med_time/model/medicine_model.dart';
+import 'package:med_time/service/medicine_service.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -17,17 +19,121 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  final MedicineService medicineService = MedicineService();
+
+  MedicineModel? nextMedicine;
+  DateTime? nextDoseDateTime;
+
+  String? currentUserId;
+
   String userName = "";
   final service = UserService();
 
+  // Load the next upcoming medicine from Hive
+  Future<void> loadUpcomingMedicine() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    currentUserId = prefs.getString("currentUserId");
+
+    if (currentUserId == null) return;
+
+    final allMedicines = medicineService.getMedicines();
+
+    final now = DateTime.now();
+
+    final today = DateTime(now.year, now.month, now.day);
+
+    MedicineModel? upcoming;
+    DateTime? upcomingTime;
+
+    for (var medicine in allMedicines) {
+      // Get only the logged-in user's medicines
+      if (medicine.userId != currentUserId) {
+        continue;
+      }
+
+      // Remove time from start and end dates
+      final start = DateTime(
+        medicine.startDate.year,
+        medicine.startDate.month,
+        medicine.startDate.day,
+      );
+
+      final end = DateTime(
+        medicine.endDate.year,
+        medicine.endDate.month,
+        medicine.endDate.day,
+      );
+
+      DateTime candidate;
+
+      // If the medicine starts in the future
+      if (today.isBefore(start)) {
+        candidate = DateTime(
+          start.year,
+          start.month,
+          start.day,
+          medicine.hour,
+          medicine.minute,
+        );
+      }
+      // If the medicine is currently within its date range
+      else if (!today.isAfter(end)) {
+        final todayDose = DateTime(
+          now.year,
+          now.month,
+          now.day,
+          medicine.hour,
+          medicine.minute,
+        );
+
+        if (todayDose.isAfter(now)) {
+          candidate = todayDose;
+        } else {
+          candidate = DateTime(
+            now.year,
+            now.month,
+            now.day + 1,
+            medicine.hour,
+            medicine.minute,
+          );
+        }
+      } else {
+        continue;
+      }
+
+      // Check whether the candidate date is within the medicine date range
+      final candidateDay = DateTime(
+        candidate.year,
+        candidate.month,
+        candidate.day,
+      );
+
+      if (candidate.isAfter(now) &&
+          !candidateDay.isAfter(end) &&
+          (upcomingTime == null || candidate.isBefore(upcomingTime))) {
+        upcoming = medicine;
+        upcomingTime = candidate;
+      }
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      nextMedicine = upcoming;
+      nextDoseDateTime = upcomingTime;
+    });
+  }
+
+  // Load logged-in user's name
   Future<void> getUserName() async {
     final save = await SharedPreferences.getInstance();
 
-    String? userId = save.getString("currentUserId");
+    final userId = save.getString("currentUserId");
 
     if (userId == null) return;
 
-    List<UserModel> users = service.getUser();
+    final users = service.getUser();
 
     UserModel? currentUser;
 
@@ -37,6 +143,8 @@ class _HomeState extends State<Home> {
         break;
       }
     }
+
+    if (!mounted) return;
 
     if (currentUser != null) {
       setState(() {
@@ -48,11 +156,14 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
+
     getUserName();
+    loadUpcomingMedicine();
   }
 
+  // Get today's date
   String getTodayDate() {
-    DateTime now = DateTime.now();
+    final now = DateTime.now();
 
     return DateFormat('EEEE, MMMM d, y').format(now);
   }
@@ -69,11 +180,9 @@ class _HomeState extends State<Home> {
             fit: BoxFit.cover,
           ),
         ),
-
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.only(left: 20, top: 40, right: 20),
-
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -87,7 +196,7 @@ class _HomeState extends State<Home> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Hello,$userName! ",
+                              "Hello, $userName!",
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -96,9 +205,7 @@ class _HomeState extends State<Home> {
                                 height: 1,
                               ),
                             ),
-
                             SizedBox(height: 5),
-
                             Text(
                               "Take care of your health",
                               style: TextStyle(
@@ -109,7 +216,6 @@ class _HomeState extends State<Home> {
                           ],
                         ),
                       ),
-
                       CircleAvatar(
                         radius: 35,
                         child: Icon(Icons.person, size: 35),
@@ -117,9 +223,13 @@ class _HomeState extends State<Home> {
                     ],
                   ),
                 ),
+
                 SizedBox(height: 25),
+
                 DateCard(date: getTodayDate()),
+
                 SizedBox(height: 25),
+
                 Text(
                   "Upcoming Medicines",
                   style: TextStyle(
@@ -128,28 +238,36 @@ class _HomeState extends State<Home> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+
                 SizedBox(height: 15),
 
-                MedicineCard(
-                  medicineName: "Paracetamol",
-                  dosage: "1 Tablet",
-                  time: "02:30 PM",
+                nextMedicine == null
+                    ? Text(
+                        "No upcoming medicines",
+                        style: TextStyle(fontSize: 16),
+                      )
+                    : MedicineCard(
+                        medicineName: nextMedicine!.medicineName,
+                        dosage: nextMedicine!.dosage,
+                        time: DateFormat('hh:mm a').format(nextDoseDateTime!),
+                        onTaken: () {
+                          MovePage.gotoHistory(context);
+                        },
+                        onSkipped: () {
+                          MovePage.gotoHistory(context);
+                        },
+                        onPressed: () {
+                          MovePage.gotoDetailspage(context);
+                        },
+                      ),
 
-                  onTaken: () {
-                    MovePage.gotoHistory(context);
-                  },
-                  onSkipped: () {
-                    MovePage.gotoHistory(context);
-                  },
-                  onPressed: () {
-                    MovePage.gotoDetailspage(context);
-                  },
-                ),
                 SizedBox(height: 20),
+
                 CustomButton(
-                  buttonText: "+ Add Medeicine",
-                  onPressed: () {
-                    MovePage.gotoAddpage(context);
+                  buttonText: "+ Add Medicine",
+                  onPressed: () async {
+                    await MovePage.gotoAddpage(context);
+                    await loadUpcomingMedicine();
                   },
                 ),
               ],
