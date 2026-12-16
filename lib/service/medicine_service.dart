@@ -12,7 +12,14 @@ class MedicineService {
     return medicineBox.values.toList();
   }
 
-  Future<void> deleteMedicine(int index) async {
-    await medicineBox.deleteAt(index);
+  Future<void> deleteMedicine(String id) async {
+    for (var key in medicineBox.keys) {
+      final medicine = medicineBox.get(key);
+
+      if (medicine?.id == id) {
+        await medicineBox.delete(key);
+        break;
+      }
+    }
   }
 }
