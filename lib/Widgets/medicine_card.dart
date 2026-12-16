@@ -44,26 +44,15 @@ class MedicineCard extends StatelessWidget {
                 ),
 
                 SizedBox(width: 15),
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        medicineName,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
-                      ),
-
+                      Text(medicineName),
                       SizedBox(height: 5),
-                      Text(
-                        dosage,
-                        style: TextStyle(fontSize: 14, color: AppColors.black),
-                      ),
+                      Text(dosage),
                       SizedBox(height: 8),
-
                       Row(
                         children: [
                           Icon(
@@ -72,18 +61,32 @@ class MedicineCard extends StatelessWidget {
                             color: AppColors.main,
                           ),
                           SizedBox(width: 5),
-                          Text(
-                            time,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: AppColors.main,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                          Text(time),
                         ],
                       ),
                     ],
                   ),
+                ),
+
+                PopupMenuButton(
+                  icon: Icon(Icons.more_vert, color: AppColors.main),
+                  itemBuilder: (context) => [
+                    PopupMenuItem(value: 'edit', child: Text('Edit')),
+                    PopupMenuItem(value: 'delete', child: Text('Delete')),
+                    PopupMenuItem(
+                      value: 'details',
+                      child: Text('View Details'),
+                    ),
+                  ],
+                  onSelected: (value) {
+                    if (value == 'edit') {
+                      print('Edit clicked');
+                    } else if (value == 'delete') {
+                      print('Delete clicked');
+                    } else if (value == 'details') {
+                      print('Details clicked');
+                    }
+                  },
                 ),
               ],
             ),

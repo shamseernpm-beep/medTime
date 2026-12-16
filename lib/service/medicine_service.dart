@@ -11,4 +11,8 @@ class MedicineService {
   List<MedicineModel> getMedicines() {
     return medicineBox.values.toList();
   }
+
+  Future<void> deleteMedicine(int index) async {
+    await medicineBox.deleteAt(index);
+  }
 }
