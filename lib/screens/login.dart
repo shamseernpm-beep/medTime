@@ -32,7 +32,6 @@ class _LoginState extends State<Login> {
   Future<void> login() async {
     String email = emailControlle.text;
     String password = passwordController.text;
-
     List<UserModel> users = service.getUser();
     UserModel? currenrUser;
 
