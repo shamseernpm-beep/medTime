@@ -31,8 +31,8 @@ class _AddState extends State<Add> {
       return;
     }
 
-    final prefs = await SharedPreferences.getInstance();
-    String? userId = prefs.getString("currentUserId");
+    final save = await SharedPreferences.getInstance();
+    String? userId = save.getString("currentUserId");
 
     if (userId == null) {
       return;
@@ -57,7 +57,7 @@ class _AddState extends State<Add> {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text("Medicine saved successfully")));
 
-    MovePage.gotoHome(context);
+    MovePage.gotoNavigationBar(context);
   }
 
   final formKey = GlobalKey<FormState>();

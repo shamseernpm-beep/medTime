@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/routes/navigator.dart';
 import 'package:med_time/Widgets/list_medicine.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:med_time/service/medicine_service.dart';
+import 'package:med_time/model/medicine_model.dart';
+import 'package:intl/intl.dart';
 
 class Medicines extends StatefulWidget {
   const Medicines({super.key});
@@ -10,34 +14,32 @@ class Medicines extends StatefulWidget {
 }
 
 class _MedicineListState extends State<Medicines> {
-  final List<Map<String, String>> medicines = [
-    {
-      "name": "Paracetamol",
-      "dosage": "1 Tab",
-      "date": "03 Dec 2026",
-      "time": "09:00 AM",
-    },
-    {
-      "name": "Vitamin C",
-      "dosage": "2 Tab",
-      "date": "03 Dec 2026",
-      "time": "01:00 PM",
-    },
-    {
-      "name": "Calcium Tablet",
-      "dosage": "1 Tab",
-      "date": "04 Dec 2026",
-      "time": "08:00 AM",
-    },
-    {
-      "name": "cirum",
-      "dosage": "2 Tab",
-      "date": "25 Dec 2026",
-      "time": "6:00 PM",
-    },
-  ];
+  final MedicineService medicineService = MedicineService();
+  List<MedicineModel> medicines = [];
 
-  Future<void> click() async {
+  String? currentUserId;
+
+  Future<void> loadMedicines() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    currentUserId = prefs.getString("currentUserId");
+
+    final allMedicines = medicineService.getMedicines();
+
+    setState(() {
+      medicines = allMedicines
+          .where((medicine) => medicine.userId == currentUserId)
+          .toList();
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadMedicines();
+  }
+
+  Future<void> click(String medicineId) async {
     showDialog(
       context: context,
       builder: (context) {
@@ -52,8 +54,11 @@ class _MedicineListState extends State<Medicines> {
               child: Text("Cancel"),
             ),
             TextButton(
-              onPressed: () {
+              onPressed: () async {
+                await medicineService.deleteMedicine(medicineId);
+
                 Navigator.pop(context);
+                await loadMedicines();
               },
               child: Text("Delete", style: TextStyle(color: Colors.red)),
             ),
@@ -154,16 +159,30 @@ class _MedicineListState extends State<Medicines> {
                         itemCount: medicines.length,
                         itemBuilder: (context, index) {
                           final medicine = medicines[index];
+
+                          String date = DateFormat('dd MMM yyyy')
+                              .format(medicine.startDate);
+
+                          String time = DateFormat('hh:mm a').format(
+                            DateTime(
+                              2026,
+                              1,
+                              1,
+                              medicine.hour,
+                              medicine.minute,
+                            ),
+                          );
+
                           return MedicineListCard(
-                            medicineName: medicine["name"]!,
-                            dosage: medicine["dosage"]!,
-                            date: medicine["date"]!,
-                            time: medicine["time"]!,
+                            medicineName: medicine.medicineName,
+                            dosage: medicine.dosage,
+                            date: date,
+                            time: time,
                             onEdit: () {
                               MovePage.gotoAddpage(context);
                             },
                             onDelete: () {
-                              click();
+                              click(medicine.id);
                             },
                           );
                         },
