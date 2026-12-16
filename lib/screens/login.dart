@@ -147,7 +147,6 @@ class _LoginState extends State<Login> {
     }
 
     Navigator.pop(context);
-
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text("Password changed successfully")));
   }
