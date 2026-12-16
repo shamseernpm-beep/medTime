@@ -19,9 +19,7 @@ class _LoginState extends State<Login> {
 
   final emailControlle = TextEditingController();
   final passwordController = TextEditingController();
-
   final newPass = TextEditingController();
-
   final formKey = GlobalKey<FormState>();
 
   @override
@@ -48,7 +46,6 @@ class _LoginState extends State<Login> {
 
     if (currenrUser != null) {
       final save = await SharedPreferences.getInstance();
-
       await save.setBool("isLogged", true);
       await save.setString("currentUserId", currenrUser.id);
 
