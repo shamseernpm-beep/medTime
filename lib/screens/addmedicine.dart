@@ -31,8 +31,8 @@ class _AddState extends State<Add> {
       return;
     }
 
-    final save = await SharedPreferences.getInstance();
-    String? userId = save.getString("currentUserId");
+    final user = await SharedPreferences.getInstance();
+    String? userId = user.getString("currentUserId");
 
     if (userId == null) {
       return;

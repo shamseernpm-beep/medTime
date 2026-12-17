@@ -20,9 +20,9 @@ class _MedicineListState extends State<Medicines> {
   String? currentUserId;
 
   Future<void> loadMedicines() async {
-    final prefs = await SharedPreferences.getInstance();
+    final user = await SharedPreferences.getInstance();
 
-    currentUserId = prefs.getString("currentUserId");
+    currentUserId = user.getString("currentUserId");
 
     final allMedicines = medicineService.getMedicines();
 
