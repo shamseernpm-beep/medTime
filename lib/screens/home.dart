@@ -29,7 +29,6 @@ class _HomeState extends State<Home> {
   String userName = "";
   final service = UserService();
 
-  // Load the next upcoming medicine from Hive
   Future<void> loadUpcomingMedicine() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -56,7 +55,6 @@ class _HomeState extends State<Home> {
         medicine.startDate.month,
         medicine.startDate.day,
       );
-
       final end = DateTime(
         medicine.endDate.year,
         medicine.endDate.month,
