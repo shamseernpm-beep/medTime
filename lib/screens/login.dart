@@ -178,7 +178,7 @@ class _LoginState extends State<Login> {
                   SizedBox(height: 10),
 
                   Text(
-                    "Welcome Back!",
+                    "Welcome Back! ",
                     style: TextStyle(
                       fontSize: 35,
                       color: AppColors.black,
