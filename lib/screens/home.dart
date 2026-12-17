@@ -40,14 +40,12 @@ class _HomeState extends State<Home> {
     final allMedicines = medicineService.getMedicines();
 
     final now = DateTime.now();
-
     final today = DateTime(now.year, now.month, now.day);
 
     MedicineModel? upcoming;
     DateTime? upcomingTime;
 
     for (var medicine in allMedicines) {
-      // Get only the logged-in user's medicines
       if (medicine.userId != currentUserId) {
         continue;
       }
@@ -125,16 +123,12 @@ class _HomeState extends State<Home> {
     });
   }
 
-  // Load logged-in user's name
   Future<void> getUserName() async {
-    final save = await SharedPreferences.getInstance();
+    final user = await SharedPreferences.getInstance();
 
-    final userId = save.getString("currentUserId");
-
+    final userId = user.getString("currentUserId");
     if (userId == null) return;
-
     final users = service.getUser();
-
     UserModel? currentUser;
 
     for (var user in users) {
@@ -145,7 +139,6 @@ class _HomeState extends State<Home> {
     }
 
     if (!mounted) return;
-
     if (currentUser != null) {
       setState(() {
         userName = currentUser!.name;
@@ -156,15 +149,12 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
-
     getUserName();
     loadUpcomingMedicine();
   }
 
-  // Get today's date
   String getTodayDate() {
     final now = DateTime.now();
-
     return DateFormat('EEEE, MMMM d, y').format(now);
   }
 
