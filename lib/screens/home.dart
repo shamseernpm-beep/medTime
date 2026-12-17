@@ -55,7 +55,6 @@ class _HomeState extends State<Home> {
         medicine.startDate.month,
         medicine.startDate.day,
       );
-
       final end = DateTime(
         medicine.endDate.year,
         medicine.endDate.month,
