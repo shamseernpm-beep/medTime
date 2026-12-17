@@ -137,6 +137,7 @@ class _LoginState extends State<Login> {
     String email = emailControlle.text;
 
     List<UserModel> users = service.getUser();
+
     for (var user in users) {
       if (user.email.toLowerCase() == email.toLowerCase()) {
         user.password = newPass.text;
