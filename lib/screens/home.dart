@@ -235,9 +235,7 @@ class _HomeState extends State<Home> {
                         medicineName: nextMedicine!.medicineName,
                         dosage: nextMedicine!.dosage,
                         time: DateFormat('hh:mm a').format(nextDoseDateTime!),
-                        onTaken: () {
-                          MovePage.gotoHistory(context);
-                        },
+                        onTaken: () {},
                         onSkipped: () {
                           MovePage.gotoHistory(context);
                         },
