@@ -30,9 +30,9 @@ class _HomeState extends State<Home> {
   final service = UserService();
 
   Future<void> loadUpcomingMedicine() async {
-    final prefs = await SharedPreferences.getInstance();
+    final user = await SharedPreferences.getInstance();
 
-    currentUserId = prefs.getString("currentUserId");
+    currentUserId = user.getString("currentUserId");
 
     if (currentUserId == null) return;
 
@@ -63,7 +63,6 @@ class _HomeState extends State<Home> {
 
       DateTime candidate;
 
-      // If the medicine starts in the future
       if (today.isBefore(start)) {
         candidate = DateTime(
           start.year,
