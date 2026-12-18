@@ -71,9 +71,7 @@ class _HomeState extends State<Home> {
           medicine.hour,
           medicine.minute,
         );
-      }
-      // If the medicine is currently within its date range
-      else if (!today.isAfter(end)) {
+      } else if (!today.isAfter(end)) {
         final todayDose = DateTime(
           now.year,
           now.month,
