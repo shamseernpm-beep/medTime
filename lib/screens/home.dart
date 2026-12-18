@@ -49,7 +49,6 @@ class _HomeState extends State<Home> {
         continue;
       }
 
-      // Remove time from start and end dates
       final start = DateTime(
         medicine.startDate.year,
         medicine.startDate.month,
