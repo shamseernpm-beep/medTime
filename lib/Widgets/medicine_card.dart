@@ -80,12 +80,8 @@ class MedicineCard extends StatelessWidget {
                   ],
                   onSelected: (value) {
                     if (value == 'edit') {
-                      print('Edit clicked');
                     } else if (value == 'delete') {
-                      print('Delete clicked');
-                    } else if (value == 'details') {
-                      print('Details clicked');
-                    }
+                    } else if (value == 'details') {}
                   },
                 ),
               ],

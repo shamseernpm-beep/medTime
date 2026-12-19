@@ -10,6 +10,8 @@ import 'package:med_time/model/user_model.dart';
 import 'package:med_time/service/user_service.dart';
 import 'package:med_time/model/medicine_model.dart';
 import 'package:med_time/service/medicine_service.dart';
+import 'package:med_time/model/medicine_history_model.dart';
+import 'package:med_time/service/medicine_history_service.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -20,14 +22,38 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   final MedicineService medicineService = MedicineService();
+  final MedicineHistoryService historyService = MedicineHistoryService();
+
+  Future<void> getUserName() async {
+    final user = await SharedPreferences.getInstance();
+
+    final userId = user.getString("currentUserId");
+    if (userId == null) return;
+    final users = service.getUser();
+    UserModel? currentUser;
+
+    for (var user in users) {
+      if (user.id == userId) {
+        currentUser = user;
+        break;
+      }
+    }
+
+    if (!mounted) return;
+    if (currentUser != null) {
+      setState(() {
+        userName = currentUser!.name;
+      });
+    }
+  }
+
+  String userName = "";
+  final service = UserService();
 
   MedicineModel? nextMedicine;
   DateTime? nextDoseDateTime;
 
   String? currentUserId;
-
-  String userName = "";
-  final service = UserService();
 
   Future<void> loadUpcomingMedicine() async {
     final user = await SharedPreferences.getInstance();
@@ -118,27 +144,22 @@ class _HomeState extends State<Home> {
     });
   }
 
-  Future<void> getUserName() async {
-    final user = await SharedPreferences.getInstance();
+  Future<void> saveMedicineHistory(String status) async {
+    if (nextMedicine == null || currentUserId == null) return;
 
-    final userId = user.getString("currentUserId");
-    if (userId == null) return;
-    final users = service.getUser();
-    UserModel? currentUser;
+    final history = MedicineHistoryModel(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      medicineId: nextMedicine!.id,
+      userId: currentUserId!,
+      medicineName: nextMedicine!.medicineName,
+      dosage: nextMedicine!.dosage,
+      date: DateTime.now(),
+      status: status,
+    );
 
-    for (var user in users) {
-      if (user.id == userId) {
-        currentUser = user;
-        break;
-      }
-    }
+    await historyService.addHistory(history);
 
-    if (!mounted) return;
-    if (currentUser != null) {
-      setState(() {
-        userName = currentUser!.name;
-      });
-    }
+    await loadUpcomingMedicine();
   }
 
   @override
@@ -235,8 +256,12 @@ class _HomeState extends State<Home> {
                         medicineName: nextMedicine!.medicineName,
                         dosage: nextMedicine!.dosage,
                         time: DateFormat('hh:mm a').format(nextDoseDateTime!),
-                        onTaken: () {},
-                        onSkipped: () {},
+                        onTaken: () {
+                          saveMedicineHistory('Taken');
+                        },
+                        onSkipped: () {
+                          saveMedicineHistory('Skipped');
+                        },
                         onPressed: () {
                           MovePage.gotoDetailspage(context);
                         },
