@@ -242,12 +242,16 @@ class _HomeState extends State<Home> {
     }
   }
 
+  Future<void> startHome() async {
+    await markMissedDoses();
+    await loadUpcomingMedicine();
+  }
+
   @override
   void initState() {
     super.initState();
     getUserName();
-    loadUpcomingMedicine();
-    markMissedDoses();
+    startHome();
   }
 
   String getTodayDate() {
