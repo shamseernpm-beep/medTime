@@ -57,7 +57,6 @@ class _HomeState extends State<Home> {
 
   Future<void> loadUpcomingMedicine() async {
     final user = await SharedPreferences.getInstance();
-
     currentUserId = user.getString("currentUserId");
 
     if (currentUserId == null) return;
