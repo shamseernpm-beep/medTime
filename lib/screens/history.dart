@@ -85,7 +85,7 @@ class _HistoryState extends State<History> {
                           child: StatusCard(
                             icon: Icons.check_circle_outline,
                             count: takenCount,
-                            title: "Taken",
+                            title: "Taken ",
                             color: Colors.green,
                             backgroundColor: Color(0xFFE6F7F4),
                           ),
