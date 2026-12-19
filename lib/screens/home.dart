@@ -179,11 +179,75 @@ class _HomeState extends State<Home> {
     await loadUpcomingMedicine();
   }
 
+  Future<void> markMissedDoses() async {
+    final user = await SharedPreferences.getInstance();
+    final userId = user.getString("currentUserId");
+    if (userId == null) return;
+
+    final now = DateTime.now();
+    final medicines = medicineService.getMedicines();
+    final history = historyService.getUserHistory(userId);
+
+    for (final medicine in medicines) {
+      if (medicine.userId != userId) continue;
+
+      final end = DateTime(
+        medicine.endDate.year,
+        medicine.endDate.month,
+        medicine.endDate.day,
+      );
+
+      var day = DateTime(
+        medicine.startDate.year,
+        medicine.startDate.month,
+        medicine.startDate.day,
+      );
+
+      while (!day.isAfter(end)) {
+        final dose = DateTime(
+          day.year,
+          day.month,
+          day.day,
+          medicine.hour,
+          medicine.minute,
+        );
+
+        if (!dose.isBefore(now)) break;
+
+        final recorded = history.any(
+          (entry) =>
+              entry.medicineId == medicine.id &&
+              entry.date.year == dose.year &&
+              entry.date.month == dose.month &&
+              entry.date.day == dose.day,
+        );
+
+        if (!recorded) {
+          final missed = MedicineHistoryModel(
+            id: DateTime.now().microsecondsSinceEpoch.toString(),
+            medicineId: medicine.id,
+            userId: userId,
+            medicineName: medicine.medicineName,
+            dosage: medicine.dosage,
+            date: dose,
+            status: "Missed",
+          );
+
+          await historyService.addHistory(missed);
+          history.add(missed);
+        }
+
+        day = DateTime(day.year, day.month, day.day + 1);
+      }
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     getUserName();
     loadUpcomingMedicine();
+    markMissedDoses();
   }
 
   String getTodayDate() {
