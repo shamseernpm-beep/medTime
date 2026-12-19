@@ -122,6 +122,23 @@ class _HomeState extends State<Home> {
       }
 
       // Check whether the candidate date is within the medicine date range
+      final alreadyRecorded = historyService
+          .getUserHistory(currentUserId!)
+          .any(
+            (entry) =>
+                entry.medicineId == medicine.id &&
+                entry.date.year == candidate.year &&
+                entry.date.month == candidate.month &&
+                entry.date.day == candidate.day &&
+                (entry.status == "Taken" ||
+                    entry.status == "Skipped" ||
+                    entry.status == "Missed"),
+          );
+
+      if (alreadyRecorded) {
+        continue;
+      }
+
       final candidateDay = DateTime(
         candidate.year,
         candidate.month,
@@ -153,7 +170,7 @@ class _HomeState extends State<Home> {
       userId: currentUserId!,
       medicineName: nextMedicine!.medicineName,
       dosage: nextMedicine!.dosage,
-      date: DateTime.now(),
+      date: nextDoseDateTime!,
       status: status,
     );
 

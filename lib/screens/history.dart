@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/Widgets/status_card.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:med_time/model/medicine_history_model.dart';
+import 'package:med_time/service/medicine_history_service.dart';
+import 'package:intl/intl.dart';
 
 class History extends StatefulWidget {
   const History({super.key});
@@ -9,63 +13,44 @@ class History extends StatefulWidget {
 }
 
 class _HistoryState extends State<History> {
-  final List<Map<String, String>> history = [
-    {
-      "name": "Paracetamol",
-      "dosage": "1 Tab",
-      "date": "03 Dec 2026",
-      "time": "09:00 AM",
-      "status": "Taken",
-    },
-    {
-      "name": "Vitamin D",
-      "dosage": "1 Tab",
-      "date": "04 Dec 2026",
-      "time": "10:00 AM",
-      "status": "Skipped",
-    },
-    {
-      "name": "Vitamin C",
-      "dosage": "2 Tab",
-      "date": "03 Dec 2026",
-      "time": "01:00 PM",
-      "status": "Missed",
-    },
-    {
-      "name": "Calcium Tablet",
-      "dosage": "1 Tab",
-      "date": "02 Dec 2026",
-      "time": "08:00 AM",
-      "status": "Taken",
-    },
-    {
-      "name": "Cirum",
-      "dosage": "2 Tab",
-      "date": "01 Dec 2026",
-      "time": "06:00 PM",
-      "status": "Missed",
-    },
-    {
-      "name": "Vitamin D",
-      "dosage": "1 Tab",
-      "date": "04 Dec 2026",
-      "time": "10:00 AM",
-      "status": "Skipped",
-    },
-  ];
+  final MedicineHistoryService historyService = MedicineHistoryService();
+
+  List<MedicineHistoryModel> history = [];
+
+  Future<void> loadHistory() async {
+    final user = await SharedPreferences.getInstance();
+
+    final userId = user.getString("currentUserId");
+
+    if (userId == null) return;
+
+    final userHistory = historyService.getUserHistory(userId);
+
+    if (!mounted) return;
+
+    setState(() {
+      history = userHistory;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadHistory();
+  }
 
   @override
   Widget build(BuildContext context) {
     int takenCount = history.where((medicine) {
-      return medicine["status"] == "Taken";
+      return medicine.status == "Taken";
     }).length;
 
     int missedCount = history.where((medicine) {
-      return medicine["status"] == "Missed";
+      return medicine.status == "Missed";
     }).length;
 
     int skippedCount = history.where((medicine) {
-      return medicine["status"] == "Skipped";
+      return medicine.status == "Skipped";
     }).length;
 
     return Scaffold(
@@ -146,7 +131,7 @@ class _HistoryState extends State<History> {
                         itemBuilder: (context, index) {
                           final medicine = history[index];
 
-                          String status = medicine["status"]!;
+                          String status = medicine.status;
 
                           Color statusColor;
                           Color statusBackground;
@@ -192,7 +177,7 @@ class _HistoryState extends State<History> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        medicine["name"]!,
+                                        medicine.medicineName,
                                         style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,
@@ -201,7 +186,7 @@ class _HistoryState extends State<History> {
                                       SizedBox(height: 5),
 
                                       Text(
-                                        "${medicine["dosage"]}  •  ${medicine["date"]}",
+                                        "${medicine.dosage}  •  ${DateFormat('dd MMM yyyy').format(medicine.date)}",
                                         style: TextStyle(
                                           fontSize: 12,
                                           color: Colors.grey,
@@ -210,7 +195,8 @@ class _HistoryState extends State<History> {
                                       SizedBox(height: 5),
 
                                       Text(
-                                        medicine["time"]!,
+                                        DateFormat('hh:mm a')
+                                            .format(medicine.date),
                                         style: TextStyle(
                                           fontSize: 12,
                                           color: Colors.grey,
