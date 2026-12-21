@@ -209,40 +209,38 @@ class _HomeState extends State<Home> {
 
     savingDose = true;
 
-    try {
-      final medicine = nextMedicine!;
-      final doseTime = nextDoseDateTime!;
-      final userId = currentUserId!;
+    final medicine = nextMedicine!;
+    final doseTime = nextDoseDateTime!;
+    final userId = currentUserId!;
 
-      final alreadyRecorded = historyService
-          .getUserHistory(userId)
-          .any(
-            (entry) =>
-                entry.medicineId == medicine.id &&
-                entry.date.year == doseTime.year &&
-                entry.date.month == doseTime.month &&
-                entry.date.day == doseTime.day,
-          );
-
-      if (!alreadyRecorded) {
-        final history = MedicineHistoryModel(
-          id: DateTime.now().microsecondsSinceEpoch.toString(),
-          medicineId: medicine.id,
-          userId: userId,
-          medicineName: medicine.medicineName,
-          dosage: medicine.dosage,
-          date: doseTime,
-          status: doseTime.isAfter(DateTime.now()) ? status : "Missed",
+    final alreadyRecorded = historyService
+        .getUserHistory(userId)
+        .any(
+          (entry) =>
+              entry.medicineId == medicine.id &&
+              entry.date.year == doseTime.year &&
+              entry.date.month == doseTime.month &&
+              entry.date.day == doseTime.day,
         );
 
-        await historyService.addHistory(history);
-      }
+    if (!alreadyRecorded) {
+      final history = MedicineHistoryModel(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        medicineId: medicine.id,
+        userId: userId,
+        medicineName: medicine.medicineName,
+        dosage: medicine.dosage,
+        date: doseTime,
+        status: doseTime.isAfter(DateTime.now()) ? status : "Missed",
+      );
 
-      if (mounted) {
-        await loadUpcomingMedicine();
-      }
-    } finally {
-      savingDose = false;
+      await historyService.addHistory(history);
+    }
+
+    savingDose = false;
+
+    if (mounted) {
+      await loadUpcomingMedicine();
     }
   }
 
@@ -272,7 +270,11 @@ class _HomeState extends State<Home> {
         medicine.startDate.day,
       );
 
-      while (!day.isAfter(end)) {
+      for (
+        ;
+        !day.isAfter(end);
+        day = DateTime(day.year, day.month, day.day + 1)
+      ) {
         final dose = DateTime(
           day.year,
           day.month,
@@ -305,8 +307,6 @@ class _HomeState extends State<Home> {
           await historyService.addHistory(missed);
           history.add(missed);
         }
-
-        day = DateTime(day.year, day.month, day.day + 1);
       }
     }
   }
