@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
-import 'package:med_time/routes/navigator.dart';
 
 class Details extends StatefulWidget {
   const Details({super.key});
