@@ -34,7 +34,6 @@ class _AddState extends State<Add> {
 
     final existingMedicine = widget.medicine;
 
-    // Edit the existing medicine
     if (existingMedicine != null) {
       existingMedicine.medicineName = medicineNameController.text;
       existingMedicine.dosage = selectedDosage;
