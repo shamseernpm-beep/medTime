@@ -54,7 +54,6 @@ class _AddState extends State<Add> {
       return;
     }
 
-    // Add a new medicine
     final user = await SharedPreferences.getInstance();
     final userId = user.getString("currentUserId");
 
