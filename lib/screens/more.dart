@@ -69,7 +69,7 @@ class _MoreState extends State<More> {
       builder: (context) {
         return AlertDialog(
           title: Text("Logout"),
-          content: Text("Are you sure you want to logout?"),
+          content: Text("Are you sure you want to logout? "),
           actions: [
             TextButton(
               onPressed: () {
