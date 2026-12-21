@@ -150,68 +150,6 @@ class _DetailsState extends State<Details> {
                   ),
                 ),
 
-                SizedBox(height: 40),
-                Row(
-                  children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: 48,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            MovePage.gotoAddpage(context);
-                          },
-
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.grey,
-                            foregroundColor: AppColors.main,
-                            elevation: 0,
-
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              side: BorderSide(color: AppColors.main),
-                            ),
-                          ),
-
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.edit, size: 19),
-                              SizedBox(width: 8),
-                              Text("Edit"),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    SizedBox(width: 15),
-                    Expanded(
-                      child: SizedBox(
-                        height: 48,
-                        child: ElevatedButton(
-                          onPressed: deleteMedicine,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.grey,
-                            foregroundColor: Colors.red,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              side: BorderSide(color: Colors.red),
-                            ),
-                          ),
-
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.delete_outline, size: 19),
-                              SizedBox(width: 8),
-                              Text("Delete"),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
                 SizedBox(height: 25),
               ],
             ),

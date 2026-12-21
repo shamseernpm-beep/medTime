@@ -6,6 +6,7 @@ import 'package:med_time/screens/history.dart';
 import 'package:med_time/screens/home.dart';
 import 'package:med_time/screens/login.dart';
 import 'package:med_time/screens/signup.dart';
+import 'package:med_time/model/medicine_model.dart';
 
 class MovePage {
   static void gotoSignup(BuildContext context) {
@@ -26,10 +27,13 @@ class MovePage {
     );
   }
 
-  static Future<void> gotoAddpage(BuildContext context) async {
+  static Future<void> gotoAddpage(
+    BuildContext context, {
+    MedicineModel? medicine,
+  }) async {
     await Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => Add()),
+      MaterialPageRoute(builder: (context) => Add(medicine: medicine)),
     );
   }
 

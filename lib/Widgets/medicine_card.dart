@@ -67,23 +67,6 @@ class MedicineCard extends StatelessWidget {
                     ],
                   ),
                 ),
-
-                PopupMenuButton(
-                  icon: Icon(Icons.more_vert, color: AppColors.main),
-                  itemBuilder: (context) => [
-                    PopupMenuItem(value: 'edit', child: Text('Edit')),
-                    PopupMenuItem(value: 'delete', child: Text('Delete')),
-                    PopupMenuItem(
-                      value: 'details',
-                      child: Text('View Details'),
-                    ),
-                  ],
-                  onSelected: (value) {
-                    if (value == 'edit') {
-                    } else if (value == 'delete') {
-                    } else if (value == 'details') {}
-                  },
-                ),
               ],
             ),
 

@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:med_time/Widgets/status_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:med_time/model/medicine_history_model.dart';
@@ -16,17 +19,25 @@ class _HistoryState extends State<History> {
   final MedicineHistoryService historyService = MedicineHistoryService();
 
   List<MedicineHistoryModel> history = [];
+  late final StreamSubscription<BoxEvent> historySubscription;
 
   Future<void> loadHistory() async {
     final user = await SharedPreferences.getInstance();
-
     final userId = user.getString("currentUserId");
 
-    if (userId == null) return;
+    if (!mounted) return;
+
+    if (userId == null) {
+      setState(() {
+        history = [];
+      });
+      return;
+    }
 
     final userHistory = historyService.getUserHistory(userId);
 
-    if (!mounted) return;
+    // Show the newest entries first.
+    userHistory.sort((a, b) => b.date.compareTo(a.date));
 
     setState(() {
       history = userHistory;
@@ -36,7 +47,21 @@ class _HistoryState extends State<History> {
   @override
   void initState() {
     super.initState();
+
+    // Reload when an entry in the history box changes.
+    historySubscription = Hive.box<MedicineHistoryModel>('history')
+        .watch()
+        .listen((event) {
+          loadHistory();
+        });
+
     loadHistory();
+  }
+
+  @override
+  void dispose() {
+    historySubscription.cancel();
+    super.dispose();
   }
 
   @override
@@ -72,7 +97,6 @@ class _HistoryState extends State<History> {
               backgroundColor: Colors.transparent,
               elevation: 0,
             ),
-
             Expanded(
               child: Padding(
                 padding: EdgeInsets.all(20),
@@ -112,9 +136,7 @@ class _HistoryState extends State<History> {
                         ),
                       ],
                     ),
-
                     SizedBox(height: 30),
-
                     Text(
                       "Recent History",
                       style: TextStyle(
@@ -122,15 +144,12 @@ class _HistoryState extends State<History> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
                     SizedBox(height: 15),
-
                     Expanded(
                       child: ListView.builder(
                         itemCount: history.length,
                         itemBuilder: (context, index) {
                           final medicine = history[index];
-
                           String status = medicine.status;
 
                           Color statusColor;
@@ -168,9 +187,7 @@ class _HistoryState extends State<History> {
                                     'assets/images/medicinelogo.png',
                                   ),
                                 ),
-
                                 SizedBox(width: 12),
-
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -184,7 +201,6 @@ class _HistoryState extends State<History> {
                                         ),
                                       ),
                                       SizedBox(height: 5),
-
                                       Text(
                                         "${medicine.dosage}  •  ${DateFormat('dd MMM yyyy').format(medicine.date)}",
                                         style: TextStyle(
@@ -193,7 +209,6 @@ class _HistoryState extends State<History> {
                                         ),
                                       ),
                                       SizedBox(height: 5),
-
                                       Text(
                                         DateFormat('hh:mm a')
                                             .format(medicine.date),

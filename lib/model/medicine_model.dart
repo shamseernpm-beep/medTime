@@ -6,20 +6,28 @@ part 'medicine_model.g.dart';
 class MedicineModel extends HiveObject {
   @HiveField(0)
   final String id;
+
   @HiveField(1)
   final String userId;
+
   @HiveField(2)
-  final String medicineName;
+  String medicineName;
+
   @HiveField(3)
-  final String dosage;
+  String dosage;
+
   @HiveField(4)
-  final DateTime startDate;
+  DateTime startDate;
+
   @HiveField(5)
-  final DateTime endDate;
+  DateTime endDate;
+
   @HiveField(6)
-  final int hour;
+  int hour;
+
   @HiveField(7)
-  final int minute;
+  int minute;
+
   @HiveField(8)
   String status;
 

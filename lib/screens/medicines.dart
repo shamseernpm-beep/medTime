@@ -178,8 +178,16 @@ class _MedicineListState extends State<Medicines> {
                             dosage: medicine.dosage,
                             date: date,
                             time: time,
-                            onEdit: () {
-                              MovePage.gotoAddpage(context);
+
+                            onEdit: () async {
+                              await MovePage.gotoAddpage(
+                                context,
+                                medicine: medicine,
+                              );
+
+                              if (!mounted) return;
+
+                              loadMedicines();
                             },
                             onDelete: () {
                               click(medicine.id);

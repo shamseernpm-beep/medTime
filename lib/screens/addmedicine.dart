@@ -12,7 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 class Add extends StatefulWidget {
-  const Add({super.key});
+  final MedicineModel? medicine;
+  const Add({super.key, this.medicine});
 
   @override
   State<Add> createState() => _AddState();
@@ -25,18 +26,40 @@ class _AddState extends State<Add> {
     }
 
     if (startDate == null || endDate == null || selectedTime == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Please select dates and time")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please select dates and time")),
+      );
       return;
     }
 
+    final existingMedicine = widget.medicine;
+
+    // Edit the existing medicine
+    if (existingMedicine != null) {
+      existingMedicine.medicineName = medicineNameController.text;
+      existingMedicine.dosage = selectedDosage;
+      existingMedicine.startDate = startDate!;
+      existingMedicine.endDate = endDate!;
+      existingMedicine.hour = selectedTime!.hour;
+      existingMedicine.minute = selectedTime!.minute;
+
+      await existingMedicine.save();
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Medicine updated successfully")),
+      );
+
+      Navigator.pop(context);
+      return;
+    }
+
+    // Add a new medicine
     final user = await SharedPreferences.getInstance();
-    String? userId = user.getString("currentUserId");
+    final userId = user.getString("currentUserId");
 
-    if (userId == null) {
-      return;
-    }
+    if (userId == null) return;
 
     MedicineModel medicine = MedicineModel(
       id: Uuid().v4(),
@@ -54,8 +77,9 @@ class _AddState extends State<Add> {
 
     if (!mounted) return;
 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text("Medicine saved successfully")));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("Medicine saved successfully")),
+    );
 
     MovePage.gotoNavigationBar(context);
   }
@@ -116,6 +140,21 @@ class _AddState extends State<Add> {
   }
 
   @override
+  void initState() {
+    super.initState();
+
+    final medicine = widget.medicine;
+
+    if (medicine != null) {
+      medicineNameController.text = medicine.medicineName;
+      selectedDosage = medicine.dosage;
+      startDate = medicine.startDate;
+      endDate = medicine.endDate;
+      selectedTime = TimeOfDay(hour: medicine.hour, minute: medicine.minute);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
@@ -144,7 +183,9 @@ class _AddState extends State<Add> {
                     Expanded(
                       child: Center(
                         child: Text(
-                          "Add Medicine",
+                          widget.medicine == null
+                              ? "Add Medicine"
+                              : "Edit Medicine",
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
@@ -278,7 +319,9 @@ class _AddState extends State<Add> {
                 ),
                 SizedBox(height: 30),
                 CustomButton(
-                  buttonText: "Save Medicine",
+                  buttonText: widget.medicine == null
+                      ? "Save Medicine"
+                      : "Update Medicine",
                   onPressed: () {
                     if (formKey.currentState!.validate()) {
                       saveMedicine();

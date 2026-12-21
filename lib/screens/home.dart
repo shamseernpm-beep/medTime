@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:med_time/color/color.dart';
 import 'package:intl/intl.dart';
@@ -23,12 +25,55 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   final MedicineService medicineService = MedicineService();
   final MedicineHistoryService historyService = MedicineHistoryService();
+  final UserService service = UserService();
+
+  String userName = "";
+  String? currentUserId;
+
+  MedicineModel? nextMedicine;
+  DateTime? nextDoseDateTime;
+
+  Timer? homeTimer;
+  bool checkingDoses = false;
+  bool savingDose = false;
+
+  @override
+  void initState() {
+    super.initState();
+    getUserName();
+    checkDoses();
+
+    homeTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      checkDoses();
+    });
+  }
+
+  @override
+  void dispose() {
+    homeTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> checkDoses() async {
+    if (!mounted || checkingDoses || savingDose) return;
+
+    checkingDoses = true;
+
+    await markMissedDoses();
+
+    if (mounted) {
+      await loadUpcomingMedicine();
+    }
+
+    checkingDoses = false;
+  }
 
   Future<void> getUserName() async {
     final user = await SharedPreferences.getInstance();
-
     final userId = user.getString("currentUserId");
+
     if (userId == null) return;
+
     final users = service.getUser();
     UserModel? currentUser;
 
@@ -40,6 +85,7 @@ class _HomeState extends State<Home> {
     }
 
     if (!mounted) return;
+
     if (currentUser != null) {
       setState(() {
         userName = currentUser!.name;
@@ -47,20 +93,12 @@ class _HomeState extends State<Home> {
     }
   }
 
-  String userName = "";
-  final service = UserService();
-
-  MedicineModel? nextMedicine;
-  DateTime? nextDoseDateTime;
-
-  String? currentUserId;
-
   Future<void> loadUpcomingMedicine() async {
     final user = await SharedPreferences.getInstance();
 
     currentUserId = user.getString("currentUserId");
 
-    if (currentUserId == null) return;
+    if (currentUserId == null || !mounted) return;
 
     final allMedicines = medicineService.getMedicines();
 
@@ -121,7 +159,6 @@ class _HomeState extends State<Home> {
         continue;
       }
 
-      // Check whether the candidate date is within the medicine date range
       final alreadyRecorded = historyService
           .getUserHistory(currentUserId!)
           .any(
@@ -162,33 +199,65 @@ class _HomeState extends State<Home> {
   }
 
   Future<void> saveMedicineHistory(String status) async {
-    if (nextMedicine == null || currentUserId == null) return;
+    if (nextMedicine == null ||
+        nextDoseDateTime == null ||
+        currentUserId == null ||
+        savingDose ||
+        checkingDoses) {
+      return;
+    }
 
-    final history = MedicineHistoryModel(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      medicineId: nextMedicine!.id,
-      userId: currentUserId!,
-      medicineName: nextMedicine!.medicineName,
-      dosage: nextMedicine!.dosage,
-      date: nextDoseDateTime!,
-      status: status,
-    );
+    savingDose = true;
 
-    await historyService.addHistory(history);
+    try {
+      final medicine = nextMedicine!;
+      final doseTime = nextDoseDateTime!;
+      final userId = currentUserId!;
 
-    await loadUpcomingMedicine();
+      final alreadyRecorded = historyService
+          .getUserHistory(userId)
+          .any(
+            (entry) =>
+                entry.medicineId == medicine.id &&
+                entry.date.year == doseTime.year &&
+                entry.date.month == doseTime.month &&
+                entry.date.day == doseTime.day,
+          );
+
+      if (!alreadyRecorded) {
+        final history = MedicineHistoryModel(
+          id: DateTime.now().microsecondsSinceEpoch.toString(),
+          medicineId: medicine.id,
+          userId: userId,
+          medicineName: medicine.medicineName,
+          dosage: medicine.dosage,
+          date: doseTime,
+          status: doseTime.isAfter(DateTime.now()) ? status : "Missed",
+        );
+
+        await historyService.addHistory(history);
+      }
+
+      if (mounted) {
+        await loadUpcomingMedicine();
+      }
+    } finally {
+      savingDose = false;
+    }
   }
 
   Future<void> markMissedDoses() async {
     final user = await SharedPreferences.getInstance();
     final userId = user.getString("currentUserId");
-    if (userId == null) return;
+
+    if (userId == null || !mounted) return;
 
     final now = DateTime.now();
     final medicines = medicineService.getMedicines();
     final history = historyService.getUserHistory(userId);
 
     for (final medicine in medicines) {
+      if (!mounted) return;
       if (medicine.userId != userId) continue;
 
       final end = DateTime(
@@ -240,18 +309,6 @@ class _HomeState extends State<Home> {
         day = DateTime(day.year, day.month, day.day + 1);
       }
     }
-  }
-
-  Future<void> startHome() async {
-    await markMissedDoses();
-    await loadUpcomingMedicine();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    getUserName();
-    startHome();
   }
 
   String getTodayDate() {
@@ -314,13 +371,9 @@ class _HomeState extends State<Home> {
                     ],
                   ),
                 ),
-
                 SizedBox(height: 25),
-
                 DateCard(date: getTodayDate()),
-
                 SizedBox(height: 25),
-
                 Text(
                   "Upcoming Medicines",
                   style: TextStyle(
@@ -329,9 +382,7 @@ class _HomeState extends State<Home> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-
                 SizedBox(height: 15),
-
                 nextMedicine == null
                     ? Text(
                         "No upcoming medicines",
@@ -351,14 +402,12 @@ class _HomeState extends State<Home> {
                           MovePage.gotoDetailspage(context);
                         },
                       ),
-
                 SizedBox(height: 20),
-
                 CustomButton(
                   buttonText: "+ Add Medicine",
                   onPressed: () async {
                     await MovePage.gotoAddpage(context);
-                    await loadUpcomingMedicine();
+                    await checkDoses();
                   },
                 ),
               ],
