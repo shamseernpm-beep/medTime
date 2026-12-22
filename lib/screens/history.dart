@@ -47,7 +47,6 @@ class _HistoryState extends State<History> {
   void initState() {
     super.initState();
 
-    // Reload when an entry in the history box changes.
     historySubscription = Hive.box<MedicineHistoryModel>('history')
         .watch()
         .listen((event) {
