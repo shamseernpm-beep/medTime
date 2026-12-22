@@ -399,7 +399,10 @@ class _HomeState extends State<Home> {
                           saveMedicineHistory('Skipped');
                         },
                         onPressed: () {
-                          MovePage.gotoDetailspage(context);
+                          MovePage.gotoDetailspage(
+                            context,
+                            medicine: nextMedicine!,
+                          );
                         },
                       ),
                 SizedBox(height: 20),

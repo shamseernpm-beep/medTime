@@ -37,8 +37,14 @@ class MovePage {
     );
   }
 
-  static void gotoDetailspage(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => Details()));
+  static Future<void> gotoDetailspage(
+    BuildContext context, {
+    required MedicineModel medicine,
+  }) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => Details(medicine: medicine)),
+    );
   }
 
   static void gotoNavigationBar(BuildContext context) {
