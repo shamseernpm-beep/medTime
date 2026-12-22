@@ -88,7 +88,7 @@ class _HistoryState extends State<History> {
           children: [
             AppBar(
               title: Text(
-                "Medicine History ",
+                "Medicine History",
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               centerTitle: true,
