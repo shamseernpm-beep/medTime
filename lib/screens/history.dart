@@ -36,7 +36,6 @@ class _HistoryState extends State<History> {
 
     final userHistory = historyService.getUserHistory(userId);
 
-    // Show the newest entries first.
     userHistory.sort((a, b) => b.date.compareTo(a.date));
 
     setState(() {
