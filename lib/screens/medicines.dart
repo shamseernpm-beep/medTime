@@ -83,7 +83,7 @@ class _MedicineListState extends State<Medicines> {
           children: [
             AppBar(
               title: Text(
-                "Medicine List",
+                "Medicine List ",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               centerTitle: true,
